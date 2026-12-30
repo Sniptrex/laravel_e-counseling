@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root{
+            --blue:#0f4aa8;
+            --blue-dark:#0b2f72;
+            --green:#18b900;
+            --line:#e5e7eb;
+            --text:#111827;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:"Times New Roman",Times,serif;
+            background:#f4f7fb;
+            color:var(--text);
+        }
+        .login-page{
+            min-height:100vh;
+            display:grid;
+            grid-template-columns:50% 50%;
+        }
+        .left-side{
+            position:relative;
+            background:linear-gradient(135deg,var(--blue-dark),var(--blue));
+            color:#fff;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:60px;
+            overflow:hidden;
+        }
+        .left-side:before{
+            content:"";
+            position:absolute;
+            width:420px;
+            height:420px;
+            border-radius:50%;
+            background:rgba(255,255,255,.08);
+            top:-110px;
+            left:-130px;
+        }
+        .left-side:after{
+            content:"";
+            position:absolute;
+            width:300px;
+            height:300px;
+            border-radius:50%;
+            background:rgba(24,185,0,.22);
+            bottom:-90px;
+            right:-70px;
+        }
+        .brand-block{
+            position:relative;
+            z-index:2;
+            text-align:center;
+            max-width:520px;
+            transform:translateY(-52px);
+        }
+        .mock-logo{
+            width:132px;
+            height:132px;
+            border-radius:10px;
+            background:#fff;
+            margin:0 auto 28px;
+            position:relative;
+            box-shadow:0 16px 45px rgba(0,0,0,.22);
+            overflow:hidden;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:0;
+        }
+        .mock-logo img{
+            width:155%;
+            height:155%;
+            object-fit:contain;
+        }
+        .brand-title{
+            font-size:44px;
+            font-weight:bold;
+            line-height:1.12;
+            margin-bottom:14px;
+        }
+        .brand-sub{
+            font-size:22px;
+            line-height:1.35;
+            color:#edf4ff;
+        }
+        .right-side{
+            background:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:56px;
+        }
+        .form-box{
+            width:430px;
+        }
+        .form-box h1{
+            font-size:42px;
+            font-weight:bold;
+            margin:0 0 34px;
+            color:#111827;
+        }
+        .form-label{
+            font-size:20px;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+        .field-wrap{
+            position:relative;
+        }
+        .field-wrap .field-icon{
+            position:absolute;
+            left:16px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#6b7280;
+            font-size:20px;
+        }
+        .form-control{
+            height:54px;
+            font-size:19px;
+            border:1px solid #d7dce6;
+            border-radius:8px;
+            padding-left:48px;
+            font-family:"Times New Roman",Times,serif;
+            background:#fff;
+        }
+        input,input:focus,.form-control,.form-control:focus{
+            box-shadow:none!important;
+        }
+        input:focus,.form-control:focus{
+            outline:none!important;
+            border-color:#d7dce6!important;
+        }
+        .toggle-password{
+            position:absolute;
+            right:12px;
+            top:50%;
+            transform:translateY(-50%);
+            border:0;
+            background:transparent;
+            color:#6b7280;
+            font-size:20px;
+        }
+        .forgot{
+            color:#0f4aa8;
+            text-decoration:none;
+            font-size:18px;
+        }
+
+        .login-subtitle{
+            font-size:20px;
+            color:#6b7280;
+            margin:-24px 0 30px;
+        }
+        .support-text{
+            margin-top:18px;
+            text-align:center;
+            font-size:18px;
+            color:#374151;
+        }
+        .administrator-link{
+            color:#0f4aa8;
+            font-weight:bold;
+            text-decoration:none;
+        }
+        .administrator-link:hover{
+            text-decoration:underline;
+        }
+
+        .forgot:hover{text-decoration:underline}
+        .btn-login{
+            width:100%;
+            height:54px;
+            margin-top:14px;
+            border:0;
+            border-radius:8px;
+            background:#0f4aa8;
+            color:#fff;
+            font-size:21px;
+            font-weight:bold;
+            font-family:"Times New Roman",Times,serif;
+        }
+        .btn-login:hover{background:#0b2f72}
+        @media(max-width:900px){
+            .login-page{grid-template-columns:1fr}
+            .left-side{min-height:320px;padding:42px 24px}
+            .brand-block{transform:translateY(-15px)}
+            .right-side{padding:34px 24px}
+            .form-box{width:100%}
+            .brand-block{transform:translateY(-15px)}
+        }
+    </style>
+</head>
+<body>
+<div class="login-page">
+    <section class="left-side">
+        <div class="brand-block">
+            <div class="mock-logo"><img src="{{ asset('assets/logo-smpn31.png') }}" alt="Logo SMPN 31 Kota Tangerang"></div>
+            <div class="brand-title">Sistem BK</div>
+            <div class="brand-sub">E-Counseling SMPN 31 Kota Tangerang</div>
+            <div class="brand-slogan">Ruang aman untuk <span>tumbuh bersama</span></div>
+        </div>
+    </section>
+
+    <section class="right-side">
+        <div class="form-box">
+            <h1>Masuk Ke Akun</h1>
+            <p class="login-subtitle">Masukan data anda</p>
+
+            @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+            @if(session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
+            @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
+
+            <form method="post" action="{{ route('login.process') }}">
+                @csrf
+                <div class="mb-3">
+                    <label class="form-label">ID</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-person-vcard field-icon"></i>
+                        <input name="login" value="{{ old('login') }}" class="form-control" placeholder="ID" required autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Password</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-lock field-icon"></i>
+                        <input id="password" name="password" type="password" class="form-control" placeholder="Password" required style="padding-right:48px">
+                        <button type="button" class="toggle-password" onclick="const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.innerHTML=p.type==='password'?'<i class=&quot;bi bi-eye&quot;></i>':'<i class=&quot;bi bi-eye-slash&quot;></i>'"><i class="bi bi-eye"></i></button>
+                    </div>
+                </div>
+
+                <button class="btn-login">Login</button>
+
+                <div class="support-text">
+                    Lupa Password? Hubungi
+                    <a href="{{ route('password.help') }}" class="administrator-link">Administrator</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.alert').forEach(function (notification) {
+        notification.style.position = 'relative';
+        notification.style.paddingRight = '44px';
+
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.setAttribute('aria-label', 'Tutup notifikasi');
+        closeButton.innerHTML = '&times;';
+        Object.assign(closeButton.style, {
+            position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)',
+            border: '0', background: 'transparent', fontSize: '24px', lineHeight: '1',
+            color: 'currentColor', cursor: 'pointer', opacity: '.75'
+        });
+
+        const closeNotification = function () {
+            if (!notification.isConnected || notification.dataset.closing === '1') return;
+            notification.dataset.closing = '1';
+            notification.style.transition = 'opacity .25s ease, transform .25s ease';
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateY(-6px)';
+            window.setTimeout(() => notification.remove(), 260);
+        };
+
+        closeButton.addEventListener('click', closeNotification);
+        notification.appendChild(closeButton);
+        window.setTimeout(closeNotification, 4000);
+    });
+});
+</script>
+</body>
+</html>

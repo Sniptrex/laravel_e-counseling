@@ -1,0 +1,3 @@
+<?php
+namespace App\Models; use Illuminate\Database\Eloquent\Model;
+class ChatRoom extends Model{ protected $table='obrolan'; protected $primaryKey='id_obrolan'; public $incrementing=false; protected $keyType='string'; protected $guarded=[]; protected $casts=['opsi_chat'=>'boolean','dibuat_pada'=>'datetime','ditutup_pada'=>'datetime']; public $timestamps=false; public function siswa(){return $this->belongsTo(Siswa::class,'id_siswa','id_siswa');} public function guru(){return $this->belongsTo(GuruBk::class,'id_guru','id_guru');} public function messages(){return $this->hasMany(ChatMessage::class,'id_obrolan','id_obrolan');} }
