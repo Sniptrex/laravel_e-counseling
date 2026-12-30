@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             [
                 'nama_admin' => 'Admin Sistem',
                 'username' => 'admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make(env('SEED_PASSWORD', 'password')),
             ]
         );
 
@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
                     'email' => $i === 1 ? 'gurubk@smpn31.sch.id' : 'guru' . $i . '.bk@smpn31.sch.id',
                     'no_hp' => '08123456' . str_pad((string) $i, 4, '0', STR_PAD_LEFT),
                     'foto_profile' => null,
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make(env('SEED_PASSWORD', 'password')),
                 ]
             );
         }
@@ -89,7 +89,7 @@ class DatabaseSeeder extends Seeder
                     'tempat_lahir' => $s[4],
                     'tanggal_lahir' => $s[5],
                     'foto_profile' => null,
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make(env('SEED_PASSWORD', 'password')),
                 ]
             );
         }

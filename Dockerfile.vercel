@@ -1,0 +1,25 @@
+FROM dunglas/frankenphp:1-php8.3-bookworm
+
+RUN install-php-extensions pdo_mysql gd zip bcmath \
+    && apt-get update && apt-get install -y --no-install-recommends unzip ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
+
+COPY . .
+RUN mkdir -p bootstrap/cache storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs public/uploads/foto-profil \
+    && composer dump-autoload --optimize --no-dev \
+    && php artisan storage:link
+
+ENV PORT=80 \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    SESSION_DRIVER=database \
+    SESSION_SECURE_COOKIE=true \
+    CACHE_DRIVER=file \
+    MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
+
+CMD ["frankenphp", "run", "--config", "/app/Caddyfile", "--adapter", "caddyfile"]
