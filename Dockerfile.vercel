@@ -23,4 +23,6 @@ ENV PORT=80 \
     CACHE_DRIVER=file \
     MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
 
-CMD ["frankenphp", "run", "--config", "/app/Caddyfile", "--adapter", "caddyfile"]
+# Membuat tabel foto_profil di database online bila belum ada. Hanya migrasi ini yang
+# dijalankan, dan website tetap menyala walaupun migrasinya gagal (lihat Vercel Logs).
+CMD ["sh", "-c", "timeout 20 php artisan migrate --force --path=database/migrations/2026_12_30_000001_create_foto_profil_table.php || echo 'Migrasi foto_profil gagal' >&2; exec frankenphp run --config /app/Caddyfile --adapter caddyfile"]
