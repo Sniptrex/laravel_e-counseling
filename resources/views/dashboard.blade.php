@@ -294,9 +294,9 @@
 @else
 @php
     $articles = [
-        ['Cegah Bullying Pada Siswa', 'https://www.halodoc.com/kesehatan/bullying?srsltid=AfmBOoou3TvL82W8XtBqAhBNalUCFv0NBAYUxHEbbl4E_0Fng-6K3wRl', asset('images/edukasi/bullying.png')],
-        ['Bahaya Merokok Untuk Siswa', 'https://smccu.unesa.ac.id/post/bahaya-merokok-pada-siswa-dan-remaja-menyusup-diam-diam-ke-tubuh-dan-pikiran', asset('images/edukasi/merokok.png')],
-        ['Narkoba Berbahaya Bagi Tubuh', 'https://ayosehat.kemkes.go.id/bahaya-narkoba-bagi-kesehatan-mental', asset('images/edukasi/narkoba.png')],
+        ['Cegah Bullying Pada Siswa', 'https://www.halodoc.com/kesehatan/bullying?srsltid=AfmBOoou3TvL82W8XtBqAhBNalUCFv0NBAYUxHEbbl4E_0Fng-6K3wRl', asset('images/edukasi/bullying.png'), 'Pertemanan', 'Kenali tanda perundungan dan berani mencari bantuan.', 'Halodoc'],
+        ['Bahaya Merokok Untuk Siswa', 'https://smccu.unesa.ac.id/post/bahaya-merokok-pada-siswa-dan-remaja-menyusup-diam-diam-ke-tubuh-dan-pikiran', asset('images/edukasi/merokok.png'), 'Kesehatan', 'Pahami dampaknya bagi tubuh dan pikiran remaja.', 'UNESA'],
+        ['Narkoba Berbahaya Bagi Tubuh', 'https://ayosehat.kemkes.go.id/bahaya-narkoba-bagi-kesehatan-mental', asset('images/edukasi/narkoba.png'), 'Kesehatan Mental', 'Ketahui risikonya dan cara melindungi diri.', 'Ayo Sehat Kemenkes'],
     ];
 @endphp
 <style>
@@ -333,17 +333,28 @@
     .student-quick{border:1px solid #dfe9e7;border-radius:14px;padding:14px 10px;text-align:center;text-decoration:none;color:#1f2a2e;background:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:center}
     .student-quick:hover{background:#e8f3f1;color:#1f2a2e}
     .student-quick i{font-size:28px;color:#0f766e;display:block;margin-bottom:10px}
-    .edu-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
-    .edu-list{display:grid;grid-auto-rows:1fr;gap:10px}
-    .article-pill{background:#e8f3f1;color:#0f766e;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.25;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;transition:background .15s,color .15s}
-    .article-pill.active,.article-pill:hover{background:#0f766e;color:#fff}
-    .article-pill i{flex:none;font-size:15px}
-    .edu-carousel-frame{position:relative;min-height:190px;border-radius:12px;overflow:hidden;background:#f4f8f7}
-    .edu-carousel-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .edu-carousel-frame button{position:absolute;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 6px rgba(19,78,74,.2)}
-    .edu-carousel-frame button:hover{background:#0f766e;color:#fff}
-    #eduPrev{left:10px}#eduNext{right:10px}
-    @media (max-width: 600px){.edu-grid{grid-template-columns:minmax(0,1fr)}.edu-carousel-frame{order:-1;aspect-ratio:16/10}}
+    .edu{flex:1 0 auto;display:flex;flex-direction:column;gap:12px}
+    .edu-geser{flex:1 0 auto;display:flex;min-height:330px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:#134e4a;scrollbar-width:none;overscroll-behavior-x:contain}
+    .edu-geser::-webkit-scrollbar{display:none}
+    .edu-slide{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:20px;overflow:hidden;color:#fff;text-decoration:none;background:#cdeaf5}
+    .edu-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .5s ease}
+    .edu-slide:hover img{transform:scale(1.04)}
+    .edu-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,63,60,.96) 0%,rgba(15,63,60,.84) 40%,rgba(15,63,60,0) 66%)}
+    .edu-slide>:not(img){position:relative;z-index:1}
+    .edu-slide:focus-visible{outline:3px solid #f59e72;outline-offset:-3px}
+    .edu-label{padding:4px 12px;margin-bottom:8px;border-radius:999px;background:#f59e72;color:#1f2a2e;font-size:13px;font-weight:700}
+    .edu-judul{font-size:21px;font-weight:700;line-height:1.25;color:#fff}
+    .edu-ket{margin-top:4px;font-size:15px;line-height:1.4;color:#d9ece9}
+    .edu-kaki{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;width:100%;margin-top:14px}
+    .edu-baca{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;background:#fff;color:#134e4a;font-size:15px;font-weight:700}
+    .edu-sumber{font-size:13px;color:#d9ece9}
+    .edu-pilihan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .edu-pilih{display:flex;flex-direction:column;padding:0;border:2px solid #dfe9e7;border-radius:12px;overflow:hidden;background:#fff;color:#3d4c50;font:inherit;font-size:14px;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+    .edu-pilih img{width:100%;height:68px;object-fit:cover;object-position:center 30%;background:#cdeaf5}
+    .edu-pilih span{padding:8px 10px}
+    .edu-pilih:hover{border-color:#a9d2cc}
+    .edu-pilih.active{border-color:#0f766e;background:#e8f3f1;color:#134e4a}
+    @media(prefers-reduced-motion:reduce){.edu-slide img{transition:none}.edu-slide:hover img{transform:none}}
 </style>
 <div class="mb-4">
     <div style="font-size:34px;font-weight:700;line-height:1.15">Selamat Datang, Siswa</div>
@@ -424,18 +435,27 @@
         <div class="student-panel">
             <div class="student-panel-title">Edukasi Digital</div>
             <div class="student-panel-sub">Baca artikel singkat seputar kesehatan mental dan kebiasaan baik siswa.</div>
-            <div class="edu-grid">
-                <div class="edu-list">
-                    @foreach($articles as $idx => $article)
-                        <a href="{{ $article[1] }}" target="_blank" rel="noopener noreferrer" class="article-pill {{ $idx === 0 ? 'active' : '' }}" data-edu-target="{{ $idx }}"><span>{{ $article[0] }}</span><i class="bi bi-box-arrow-up-right"></i></a>
+            <div class="edu">
+                <div class="edu-geser" id="eduGeser">
+                    @foreach($articles as [$judul, $tautan, $gambar, $label, $ket, $sumber])
+                        <a href="{{ $tautan }}" target="_blank" rel="noopener noreferrer" class="edu-slide" draggable="false">
+                            <img src="{{ $gambar }}" alt="" draggable="false">
+                            <span class="edu-label">{{ $label }}</span>
+                            <span class="edu-judul">{{ $judul }}</span>
+                            <span class="edu-ket">{{ $ket }}</span>
+                            <span class="edu-kaki">
+                                <span class="edu-baca">Baca artikel <i class="bi bi-arrow-up-right"></i></span>
+                                <span class="edu-sumber">Sumber: {{ $sumber }}</span>
+                            </span>
+                        </a>
                     @endforeach
                 </div>
-                <div class="edu-carousel-frame">
-                    <a id="eduCarouselLink" href="{{ $articles[0][1] }}" target="_blank" rel="noopener noreferrer">
-                        <img id="eduCarouselImage" src="{{ $articles[0][2] }}" alt="{{ $articles[0][0] }}">
-                    </a>
-                    <button type="button" id="eduPrev" aria-label="Artikel sebelumnya"><i class="bi bi-chevron-left"></i></button>
-                    <button type="button" id="eduNext" aria-label="Artikel berikutnya"><i class="bi bi-chevron-right"></i></button>
+                <div class="edu-pilihan">
+                    @foreach($articles as $idx => $article)
+                        <button type="button" class="edu-pilih {{ $idx === 0 ? 'active' : '' }}" aria-label="Tampilkan {{ $article[0] }}">
+                            <img src="{{ $article[2] }}" alt=""><span>{{ ['Bullying', 'Rokok', 'Narkoba'][$idx] }}</span>
+                        </button>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -443,29 +463,15 @@
 </div>
 <script>
 (function(){
-    const eduItems = @json($articles);
-    let eduIndex = 0;
-    const img = document.getElementById('eduCarouselImage');
-    const link = document.getElementById('eduCarouselLink');
-    const pills = document.querySelectorAll('[data-edu-target]');
-    function renderEdu(index){
-        const item = eduItems[index];
-        if(!item || !img || !link) return;
-        img.src = item[2];
-        img.alt = item[0];
-        link.href = item[1];
-        pills.forEach((pill, i) => pill.classList.toggle('active', i === index));
-    }
-    document.getElementById('eduPrev')?.addEventListener('click', function(){
-        eduIndex = (eduIndex - 1 + eduItems.length) % eduItems.length;
-        renderEdu(eduIndex);
-    });
-    document.getElementById('eduNext')?.addEventListener('click', function(){
-        eduIndex = (eduIndex + 1) % eduItems.length;
-        renderEdu(eduIndex);
-    });
-    pills.forEach((pill, i) => pill.addEventListener('mouseenter', function(){ eduIndex = i; renderEdu(eduIndex); }));
-    renderEdu(0);
+    const geser = document.getElementById('eduGeser');
+    const pilihan = document.querySelectorAll('.edu-pilih');
+    const halus = window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+    pilihan.forEach((tombol, i) => tombol.addEventListener('click', () => geser.scrollTo({left: i * geser.clientWidth, behavior: halus})));
+    // Tanda aktif mengikuti slide, baik diklik maupun digeser dengan jari.
+    geser.addEventListener('scroll', function(){
+        const aktif = Math.round(geser.scrollLeft / geser.clientWidth);
+        pilihan.forEach((tombol, i) => tombol.classList.toggle('active', i === aktif));
+    }, {passive: true});
 })();
 </script>
 @endif

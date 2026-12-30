@@ -38,7 +38,6 @@ html body .siswa-dash-bawah>div{display:flex;flex-direction:column}
 html body .siswa-dash-bawah>div>.student-panel{height:auto!important}
 html body .siswa-dash-bawah>div>.student-panel:last-child{flex:1 0 auto;display:flex;flex-direction:column}
 html body .siswa-dash-bawah .student-panel>.d-flex:last-child{margin-top:auto!important;padding-top:20px}
-html body .siswa-dash-bawah .edu-grid{flex:1 0 auto}
 @media(min-width:1200px){html body .siswa-dash-bawah:last-of-type{flex:1 0 auto}}
 
 /* Kuesioner: kolom samping ikut turun saat pertanyaan digulir */

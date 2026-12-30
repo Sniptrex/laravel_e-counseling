@@ -186,6 +186,11 @@
         .demo-note-title{font-weight:bold;color:#134e4a;margin-bottom:8px}
         .demo-note-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
         .demo-note-list span{display:block;font-size:15px;color:#5d6d70}
+        .demo-akun{min-width:0;padding:8px 10px;border:1px solid #a9d2cc;border-radius:10px;background:#fff;color:#1f2a2e;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s}
+        .demo-akun:hover{border-color:#0f766e}
+        .demo-akun:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+        .demo-akun.terpilih{background:#0f766e;border-color:#0f766e;color:#fff}
+        .demo-note-list .demo-akun.terpilih span{color:#d9ece9}
         .forgot:hover{text-decoration:underline}
         .btn-login{
             width:100%;
@@ -293,16 +298,24 @@
             <div class="demo-note">
                 <div class="demo-note-title"><i class="bi bi-info-circle me-1"></i>Akun Demo</div>
                 <div class="demo-note-list">
-                    <div><span>Admin</span><b>ADM001</b></div>
-                    <div><span>Guru BK</span><b>GR001</b></div>
-                    <div><span>Siswa</span><b>SW001</b></div>
+                    <button type="button" class="demo-akun" data-login="ADM001" aria-label="Isi dengan akun demo Admin"><span>Admin</span><b>ADM001</b></button>
+                    <button type="button" class="demo-akun" data-login="GR001" aria-label="Isi dengan akun demo Guru BK"><span>Guru BK</span><b>GR001</b></button>
+                    <button type="button" class="demo-akun" data-login="SW001" aria-label="Isi dengan akun demo Siswa"><span>Siswa</span><b>SW001</b></button>
                 </div>
-                <div>Password semua akun: <b>password</b></div>
+                <div>Klik akun untuk mengisi otomatis. Password: <b>password</b></div>
             </div>
         </div>
     </section>
 </div>
 <script>
+// Klik akun demo mengisi ID dan password; tombol Login tetap ditekan sendiri.
+document.querySelectorAll('.demo-akun').forEach(function (akun, _, semua) {
+    akun.addEventListener('click', function () {
+        document.querySelector('[name="login"]').value = akun.dataset.login;
+        document.getElementById('password').value = 'password';
+        semua.forEach(lain => lain.classList.toggle('terpilih', lain === akun));
+    });
+});
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.alert').forEach(function (notification) {
         notification.style.position = 'relative';
