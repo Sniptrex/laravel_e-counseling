@@ -120,6 +120,7 @@
 
             <div class="chat-main">
                 <div class="chat-head">
+                    <button type="button" class="chat-list-toggle" data-chat-list-toggle title="Daftar Obrolan" aria-label="Daftar Obrolan"><i class="bi bi-list-ul"></i></button>
                     <div class="chat-avatar {{ $activeRoom->opsi_chat ? 'yellow' : '' }}">{{ $activeRoom->opsi_chat ? 'EC' : 'BK' }}</div>
                     <div>
                         <div class="chat-head-name">{{ $activeRoom->nama_guru }}</div>

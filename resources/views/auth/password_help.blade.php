@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
     <title>Lupa Password</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -158,6 +158,32 @@
             .left-side{min-height:300px;padding:36px 22px}
             .right-side{padding:30px 22px}
             .card-help{width:100%;padding:28px}
+        }
+        @media(max-width:600px){
+            .left-side{min-height:0;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}
+            .right-side{padding:20px 14px 20px}
+            .card-help{padding:20px}
+            h1{font-size:28px}
+            .desc,.detail{font-size:18px;overflow-wrap:anywhere}
+        }
+        @media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+            .page{grid-template-columns:36% 64%}
+            .mock-logo{width:80px;height:80px;margin-bottom:12px}
+            .brand-title{font-size:28px;margin-bottom:6px}
+            .brand-sub{font-size:16px}
+            .left-side{min-height:0;padding:16px 16px 16px calc(16px + env(safe-area-inset-left,0px))}
+            .right-side{padding:16px calc(20px + env(safe-area-inset-right,0px)) 16px 20px}
+            .card-help{padding:20px}
+            h1{font-size:26px}
+            .desc,.detail{font-size:17px;margin-bottom:12px}
+        }
+        /* iPhone landscape: gulir isi, bukan dokumennya (lihat public/css/responsive.css) */
+        @supports(-webkit-touch-callout:none){
+            @media(orientation:landscape) and (max-width:1024px){
+                html,body{height:100%;overflow:hidden}
+                body{position:fixed;inset:0;min-height:0}
+                .page{height:100%;min-height:0!important;overflow-y:auto;overscroll-behavior:contain}
+            }
         }
     </style>
 </head>

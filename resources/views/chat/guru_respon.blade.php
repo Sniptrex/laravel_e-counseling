@@ -173,7 +173,7 @@
                     <a href="{{ route($routeName, $room->id_obrolan) }}"
                        class="chat-contact {{ $activeRoom && $activeRoom->id_obrolan === $room->id_obrolan ? 'active' : '' }}"
                        data-chat-contact
-                       data-search="{{ Illuminate\Support\Str::lower(implode(' ', [!empty($room->is_anonim) ? 'Anonim' : $room->nama_siswa, $room->kelas ?? '', $room->last_message ?? '', $room->last_attachment_name ?? '', $labelTanggal])) }}">
+                       data-search="{{ Illuminate\Support\Str::lower(implode(' ', [!empty($room->is_anonim) ? 'Anonim' : $room->nama_siswa, !empty($room->is_anonim) ? '' : ($room->kelas ?? ''), $room->last_message ?? '', $room->last_attachment_name ?? '', $labelTanggal])) }}">
                         <div class="chat-avatar alt{{ $avatarIndex % 4 }}">{{ strtoupper($initials ?: 'S') }}</div>
                         <div class="chat-contact-body">
                             <div class="chat-contact-name">{{ (!empty($room->is_anonim) ? 'Anonim' : $room->nama_siswa) }}</div>
@@ -200,6 +200,7 @@
             @if($activeRoom)
                 <div class="chat-main-header">
                     <div class="chat-user-info">
+                        <button type="button" class="chat-list-toggle" data-chat-list-toggle title="Daftar Obrolan" aria-label="Daftar Obrolan"><i class="bi bi-list-ul"></i></button>
                         @php($activeInitials = collect(explode(' ', trim((!empty($activeRoom->is_anonim) ? 'Anonim' : $activeRoom->nama_siswa))))->filter()->map(fn($x) => mb_substr($x,0,1))->take(2)->implode(''))
                         <div class="chat-avatar">{{ strtoupper($activeInitials ?: 'S') }}</div>
                         <div class="chat-student-info">

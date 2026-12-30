@@ -247,7 +247,7 @@
 </style>
 <div class="mb-4">
     <div style="font-size:34px;font-weight:700;line-height:1.15">Selamat Datang, Siswa</div>
-    <div style="font-size:20px;color:#6b7280;margin-top:6px">Senin, 27 Mei 2026</div>
+    <div style="font-size:20px;color:#6b7280;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
 </div>
 <div class="row g-4 mb-4">
     <div class="col-md-6 col-xl-3">

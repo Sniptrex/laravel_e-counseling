@@ -345,7 +345,7 @@ Route::middleware('session.auth')->group(function () {
         }
 
         $stats = [
-            'booking' => DB::table('booking_jadwal')->where('id_siswa', auth_id())->count(),
+            'booking' => DB::table('booking_jadwal')->where('id_siswa', auth_id())->whereIn('id_status_booking', ['ST002', 'ST003'])->count(),
             'kuesioner' => DB::table('hasil_kuesioner')->where('id_siswa', auth_id())->count(),
             'chat' => DB::table('obrolan')->where('id_siswa', auth_id())->count(),
             'chat_aktif' => DB::table('obrolan')->where('id_siswa', auth_id())->where('status_room', 'Aktif')->count(),
@@ -685,10 +685,40 @@ Route::middleware('session.auth')->group(function () {
                 'alasan_penolakan.required_if' => 'Catatan / alasan penolakan wajib diisi saat booking ditolak.',
             ]);
 
-            DB::table('booking_jadwal')
-                ->where('id_booking', $id)
-                ->where('id_guru', auth_id())
-                ->update($d);
+            $gagal = DB::transaction(function () use ($d, $id) {
+                // Kunci data guru agar dua persetujuan bersamaan tidak lolos ke slot yang sama.
+                DB::table('guru_bk')->where('id_guru', auth_id())->lockForUpdate()->first();
+
+                $booking = DB::table('booking_jadwal')
+                    ->where('id_booking', $id)
+                    ->where('id_guru', auth_id())
+                    ->first();
+                abort_if(! $booking, 404);
+
+                // Menunggu -> Disetujui/Ditolak, lalu Disetujui -> Selesai.
+                $statusAsal = $d['id_status_booking'] === 'ST001' ? 'ST003' : 'ST002';
+                if ($booking->id_status_booking !== $statusAsal) {
+                    return 'Status booking ini sudah berubah sebelumnya. Muat ulang halaman untuk melihat status terbaru.';
+                }
+
+                $slotTerisi = $d['id_status_booking'] === 'ST003' && DB::table('booking_jadwal')
+                    ->where('id_guru', auth_id())
+                    ->where('id_booking', '!=', $id)
+                    ->where('tgl_rencana_pertemuan', $booking->tgl_rencana_pertemuan)
+                    ->where('id_status_booking', 'ST003')
+                    ->exists();
+                if ($slotTerisi) {
+                    return 'Booking tidak dapat disetujui karena slot waktu tersebut sudah dipakai siswa lain.';
+                }
+
+                DB::table('booking_jadwal')->where('id_booking', $id)->update($d);
+
+                return null;
+            });
+
+            if ($gagal) {
+                return redirect()->route('jadwal.validasi')->with('error', $gagal);
+            }
 
             return redirect()->route('jadwal.validasi', ['status' => $d['id_status_booking']])
                 ->with('success', 'Status jadwal berhasil diperbarui.');
@@ -2150,7 +2180,18 @@ Route::middleware('session.auth')->group(function () {
                     $query->where(function ($searchQuery) use ($pencarianRiwayat) {
                         $searchQuery->where('obrolan.id_obrolan', 'like', "%{$pencarianRiwayat}%")
                             ->orWhere('guru_bk.nama_guru', 'like', "%{$pencarianRiwayat}%")
-                            ->orWhere('siswa.nama_siswa', 'like', "%{$pencarianRiwayat}%")
+                            ->orWhere(function ($namaQuery) use ($pencarianRiwayat) {
+                                // Nama siswa pada obrolan anonim tidak boleh dapat ditebak
+                                // Guru BK melalui hasil pencarian.
+                                $namaQuery->where('siswa.nama_siswa', 'like', "%{$pencarianRiwayat}%")
+                                    ->when(auth_role() === 'guru_bk', fn ($q) => $q->whereNotExists(function ($anonimQuery) {
+                                        $anonimQuery->select(DB::raw(1))
+                                            ->from('pesan_obrolan')
+                                            ->whereColumn('pesan_obrolan.id_obrolan', 'obrolan.id_obrolan')
+                                            ->where('pesan_obrolan.pengirim', 'Siswa')
+                                            ->where('pesan_obrolan.opsi_anonim', true);
+                                    }));
+                            })
                             ->orWhereRaw("DATE_FORMAT(obrolan.dibuat_pada, '%d-%m-%Y') LIKE ?", ["%{$pencarianRiwayat}%"])
                             ->orWhereExists(function ($messageQuery) use ($pencarianRiwayat) {
                                 $messageQuery->select(DB::raw(1))

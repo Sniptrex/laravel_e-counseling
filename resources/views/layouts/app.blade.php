@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
     <title>{{ $title ?? 'Sistem BK' }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -1143,8 +1143,8 @@
             font-size:16px;
         }
 
-        @media(max-width:900px){.side{position:static;width:100%;height:auto}.main{margin-left:0}.chat-grid{grid-template-columns:1fr}.content{padding:22px} body.sidebar-hidden .side{display:none;transform:none}}
-    </style>
+        </style>
+    <link href="{{ asset('css/responsive.css') }}?v={{ filemtime(public_path('css/responsive.css')) }}" rel="stylesheet">
 </head>
 <body class="{{ session('auth_role') === 'admin' ? 'role-admin' : (session('auth_role') === 'guru_bk' ? 'role-guru' : (session('auth_role') === 'siswa' ? 'role-siswa' : '')) }}">
 
@@ -1399,6 +1399,7 @@
         </div>
     </nav>
 </aside>
+<div class="menu-backdrop" id="menuBackdrop"></div>
 
 <main class="main">
     <div class="top">
@@ -1686,8 +1687,47 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.classList.add('sidebar-hidden');
     }
 
+    // Di tablet dan ponsel menu tampil sebagai laci; statusnya tidak disimpan.
+    const layarKecil = window.matchMedia('(max-width:1024px)');
+    function aturLaci(buka) {
+        document.body.classList.toggle('sidebar-open', buka);
+        btn?.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    }
+    document.getElementById('menuBackdrop')?.addEventListener('click', () => aturLaci(false));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') aturLaci(false); });
+    layarKecil.addEventListener('change', () => aturLaci(false));
+
+    // Di ponsel portrait tiap baris tabel tampil sebagai kartu; label diambil dari judul kolom.
+    document.querySelectorAll('.table-responsive > table').forEach(function (table) {
+        const judul = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        if (!judul.length) return;
+        table.querySelectorAll('tbody tr').forEach(function (baris) {
+            if (baris.cells.length !== judul.length) return;
+            Array.from(baris.cells).forEach((sel, i) => {
+                sel.dataset.label = judul[i];
+                sel.classList.toggle('label-panjang', judul[i].length > 15);
+            });
+        });
+        table.classList.add('tabel-kartu');
+    });
+
+    // Chat satu panel: tombol untuk berpindah antara percakapan dan daftar obrolan.
+    document.querySelectorAll('[data-chat-list-toggle]').forEach(function (toggle) {
+        toggle.addEventListener('click', () => toggle.closest('.chat-app-wrap, .chat-mock-grid').classList.add('chat-pane-list'));
+    });
+    if (window.matchMedia('(max-width:900px)').matches) {
+        document.querySelectorAll('.chat-body, .chat-conversation, .room-body').forEach(box => { box.scrollTop = box.scrollHeight; });
+        if (new URLSearchParams(location.search).has('room')) {
+            document.querySelector('.history-detail-panel')?.scrollIntoView();
+        }
+    }
+
     if (btn) {
         btn.addEventListener('click', function () {
+            if (layarKecil.matches) {
+                aturLaci(!document.body.classList.contains('sidebar-open'));
+                return;
+            }
             document.body.classList.toggle('sidebar-hidden');
             localStorage.setItem(key, document.body.classList.contains('sidebar-hidden') ? '1' : '0');
         });
