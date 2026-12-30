@@ -64,7 +64,7 @@
     @else
         <div class="table-responsive">
             <table class="table table-hover align-middle data-user-table">
-                <thead><tr><th>ID Login/NISN</th><th>Nama</th><th>Kelas</th><th>Jenis Kelamin</th><th>Tempat/Tanggal Lahir</th><th width="150">Aksi</th></tr></thead>
+                <thead><tr><th>ID Login/NISN</th><th>Nama</th><th>Kelas</th><th>Jenis Kelamin</th><th>Tempat / Tanggal Lahir</th><th width="150">Aksi</th></tr></thead>
                 <tbody>
                 @forelse($siswas as $s)
                     <tr>

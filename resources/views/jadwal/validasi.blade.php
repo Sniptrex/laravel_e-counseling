@@ -7,6 +7,7 @@
     <div class="d-flex flex-wrap gap-3">
         <a class="btn {{ $status==='ST002'?'btn-green':'btn-outline-success' }}" href="{{ route('jadwal.validasi',['status'=>'ST002']) }}">Menunggu Konfirmasi</a>
         <a class="btn {{ $status==='ST003'?'btn-green':'btn-outline-success' }}" href="{{ route('jadwal.validasi',['status'=>'ST003']) }}">Disetujui</a>
+        <a class="btn {{ $status==='ST001'?'btn-green':'btn-outline-success' }}" href="{{ route('jadwal.validasi',['status'=>'ST001']) }}">Selesai</a>
         <a class="btn {{ $status==='ST004'?'btn-green':'btn-outline-danger' }}" href="{{ route('jadwal.validasi',['status'=>'ST004']) }}">Ditolak</a>
     </div>
 </div>
@@ -14,7 +15,7 @@
 <div class="cardx">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <span class="fw-bold" style="font-size:22px">
-            {{ $status === 'ST002' ? 'Daftar Menunggu Konfirmasi' : 'Daftar Jadwal '.($status === 'ST003' ? 'Disetujui' : 'Ditolak') }}
+            {{ $status === 'ST002' ? 'Daftar Menunggu Konfirmasi' : 'Daftar Jadwal '.(['ST003' => 'Disetujui', 'ST001' => 'Selesai'][$status] ?? 'Ditolak') }}
         </span>
     </div>
 

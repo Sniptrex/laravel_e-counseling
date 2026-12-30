@@ -319,16 +319,14 @@
         display:inline-flex;
         align-items:center;
         justify-content:center;
-        max-width:78px;
-        padding:3px 6px;
+        padding:4px 10px;
         border-radius:10px;
         box-sizing:border-box;
-        font-size:10px;
+        font-size:12px;
         font-weight:700;
         line-height:1.15;
         text-align:center;
-        white-space:normal;
-        overflow-wrap:normal;
+        white-space:nowrap;
     }
     .student-status.blue{background:#d9ece9;color:#0f766e}.student-status.yellow{background:#fde6da;color:#9a4a1f}.student-status.green{background:#d9ece9;color:#0f766e}
     .student-action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -377,7 +375,7 @@
         </div>
     </div>
 </div>
-<div class="row g-4 align-items-start">
+<div class="row g-4 siswa-dash-bawah">
     <div class="col-xl-7">
         <div class="student-panel h-100">
             <div class="student-panel-title">Jadwal & Riwayat Booking</div>

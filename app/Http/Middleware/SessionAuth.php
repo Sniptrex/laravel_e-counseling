@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Kehadiran;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +29,8 @@ class SessionAuth
 
             return redirect()->route('login')->with('error', 'Akun Anda sudah tidak tersedia. Silakan hubungi Administrator.');
         }
+
+        Kehadiran::catat(session('auth_role'), (string) session('auth_id'));
 
         return $next($request);
     }

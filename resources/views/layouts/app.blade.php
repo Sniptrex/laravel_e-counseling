@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
     <meta name="theme-color" content="#134e4a">
     <title>{{ $title ?? 'Sistem BK' }}</title>
+    <link rel="preload" href="/vendor/figtree/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/vendor/figtree/figtree.css" rel="stylesheet">
     <link href="/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root{
@@ -23,7 +25,7 @@
             --red:#f59e72;
         }
         *{box-sizing:border-box}
-        html,body{margin:0;min-height:100%;background:var(--bg);font-family:"Times New Roman",Times,serif;color:var(--text);font-size:18px}
+        html,body{margin:0;min-height:100%;background:var(--bg);font-family:Figtree,system-ui,sans-serif;color:var(--text);font-size:18px}
         .side{
             position:fixed;left:0;top:0;width:270px;height:100vh;background:var(--nav);color:#fff;overflow:hidden;
             display:flex;flex-direction:column;
@@ -71,9 +73,9 @@
             height:74px;background:#fff;border-bottom:1px solid #dfe9e7;display:flex;align-items:center;justify-content:flex-end;gap:15px;padding:0 36px;
         }
         .bell{position:relative;width:34px;text-align:center;color:#5d6d70;font-size:24px}
-        .notif{position:absolute;top:-12px;right:-4px;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:50%;background:var(--red);color:#fff;font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-align:center}
+        .notif{position:absolute;top:-12px;right:-4px;min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:50%;background:var(--red);color:#fff;font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;text-align:center}
         .notif.notif-hidden{display:none}
-        .ava{width:46px;height:46px;min-width:46px;min-height:46px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-weight:700;overflow:hidden;line-height:46px}
+        .ava{width:46px;height:46px;min-width:46px;min-height:46px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Figtree,system-ui,sans-serif;font-weight:700;overflow:hidden;line-height:46px}
         .content{padding:34px 42px}
         .form-notification-stack{position:fixed;top:92px;right:28px;z-index:1090;width:min(420px,calc(100vw - 36px));display:flex;flex-direction:column;gap:10px}
         .form-notification{margin:0;box-shadow:0 12px 32px rgba(19,78,74,.18);border:0;border-left:5px solid currentColor;animation:notificationIn .22s ease-out}
@@ -181,7 +183,7 @@
             margin-left:0;
         }
         .side,.main{
-            transition:.25s ease;
+            transition:transform .25s ease,margin-left .25s ease;
         }
         body.sidebar-hidden .top{
             padding-left:36px;
@@ -329,7 +331,7 @@
             display:flex;
             align-items:center;
             justify-content:center;
-            font-family:Arial,sans-serif;
+            font-family:Figtree,system-ui,sans-serif;
             font-weight:bold;
             flex:none;
         }
@@ -532,7 +534,7 @@
             padding:3px 6px;
             border-radius:999px;
             text-align:center;
-            font-size:11px;
+            font-size:12px;
             font-weight:600;
             line-height:1.2;
             white-space:normal;
@@ -819,7 +821,7 @@
             float:right;
             text-align:right;
             margin:2px 0 0 24px;
-            font-size:11px;
+            font-size:12px;
             opacity:.75;
             white-space:nowrap;
         }
@@ -1148,6 +1150,7 @@
         </style>
     <link href="{{ asset('css/tema.css') }}?v={{ filemtime(public_path('css/tema.css')) }}" rel="stylesheet">
     <link href="{{ asset('css/responsive.css') }}?v={{ filemtime(public_path('css/responsive.css')) }}" rel="stylesheet">
+    <link href="{{ asset('css/tata-letak.css') }}?v={{ filemtime(public_path('css/tata-letak.css')) }}" rel="stylesheet">
 </head>
 <body class="{{ session('auth_role') === 'admin' ? 'role-admin' : (session('auth_role') === 'guru_bk' ? 'role-guru' : (session('auth_role') === 'siswa' ? 'role-siswa' : '')) }}">
 
@@ -1740,7 +1743,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (baris.cells.length !== judul.length) return;
             Array.from(baris.cells).forEach((sel, i) => {
                 sel.dataset.label = judul[i];
-                sel.classList.toggle('label-panjang', judul[i].length > 11);
+                sel.classList.toggle('label-panjang', judul[i].length > 16);
             });
         });
         table.classList.add('tabel-kartu');

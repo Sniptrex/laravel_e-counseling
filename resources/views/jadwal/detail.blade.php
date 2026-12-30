@@ -96,7 +96,7 @@
                     <div class="detail-field" style="min-height:95px">
                         <div class="detail-label">Alasan Pengajuan</div>
                         <div class="detail-value" style="font-weight:400">
-                            {{ $booking->alasan_pengajuan ?: 'Saya ingin berkonsultasi karena mengalami kesulitan memahami beberapa pelajaran di kelas.' }}
+                            {{ $booking->alasan_pengajuan ?: '-' }}
                         </div>
                     </div>
                 </div>
@@ -130,6 +130,22 @@
                     </div>
                 </div>
             </form>
+        </div>
+    @elseif($booking->id_status_booking === 'ST003')
+        <div class="validation-box">
+            @if(\Carbon\Carbon::parse($booking->tgl_rencana_pertemuan)->isFuture())
+                <div class="text-muted">Booking dapat ditandai selesai setelah jadwal pertemuannya dilalui.</div>
+            @else
+                <form method="post" action="{{ route('jadwal.status',$booking->id_booking) }}" onsubmit="return confirm('Tandai booking ini selesai?')">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="id_status_booking" value="ST001">
+                    <div class="validation-actions">
+                        <a href="{{ route('jadwal.validasi',['status'=>'ST003']) }}" class="btn btn-outline-secondary px-5">Batal</a>
+                        <button class="btn btn-purple px-5"><i class="bi bi-check2-all me-2"></i>Tandai Selesai</button>
+                    </div>
+                </form>
+            @endif
         </div>
     @endif
 

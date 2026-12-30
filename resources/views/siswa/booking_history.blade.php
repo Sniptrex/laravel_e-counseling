@@ -68,6 +68,7 @@
                     <option value="">Semua Status</option>
                     <option value="ST002" {{ request('status') === 'ST002' ? 'selected' : '' }}>Menunggu Konfirmasi</option>
                     <option value="ST003" {{ request('status') === 'ST003' ? 'selected' : '' }}>Disetujui</option>
+                    <option value="ST001" {{ request('status') === 'ST001' ? 'selected' : '' }}>Selesai</option>
                     <option value="ST004" {{ request('status') === 'ST004' ? 'selected' : '' }}>Ditolak</option>
                 </select>
                 <input name="q" value="{{ request('q') }}" type="text" class="history-search" style="max-width:320px" placeholder="Cari riwayat booking...">

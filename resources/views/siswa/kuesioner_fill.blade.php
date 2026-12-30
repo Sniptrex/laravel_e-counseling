@@ -58,7 +58,7 @@
             </form>
         </div>
     </div>
-    <div class="col-xl-4">
+    <div class="col-xl-4 kues-samping">
         <div class="kues-panel mb-4 text-center">
             <div class="text-muted">Pertanyaan Aktif</div>
             <div style="font-size:52px;font-weight:700;color:#0f766e;line-height:1.1">{{ $questions->count() }}</div>

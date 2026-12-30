@@ -95,7 +95,6 @@
     .kategori-summary-icon{width:54px;height:54px;border-radius:16px;background:#d9ece9;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:26px}
     .kategori-summary-number{font-size:28px;font-weight:800;color:#1f2a2e;line-height:1}
     .kategori-search-card{background:#fff;border:1px solid #dfe9e7;border-radius:14px;padding:18px;display:flex;align-items:center;gap:12px;flex:1;min-width:360px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
-    .kategori-search-card .input-group{max-width:520px}
     .kategori-panel{background:#fff;border:1px solid #dfe9e7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
     .kategori-panel-full{width:100%}
     .kategori-panel-title{font-size:22px;font-weight:800;color:#1f2a2e}

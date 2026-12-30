@@ -19,22 +19,22 @@
 
 <div class="cardx mb-4">
     <form method="get" action="{{ route('guru.laporan') }}" class="row g-3 align-items-end">
-        <div class="col-lg-4">
+        <div class="col-xl-5">
             <label class="form-label">Cari Data Laporan</label>
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-search"></i></span>
                 <input type="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Hari/tanggal, siswa, atau kategori">
             </div>
         </div>
-        <div class="col-md-3 col-lg-2">
+        <div class="col-6 col-md-4 col-xl-2">
             <label class="form-label">Periode Mulai</label>
             <input type="date" name="start_date" value="{{ request('start_date') }}" class="form-control">
         </div>
-        <div class="col-md-3 col-lg-2">
+        <div class="col-6 col-md-4 col-xl-2">
             <label class="form-label">Periode Selesai</label>
             <input type="date" name="end_date" value="{{ request('end_date') }}" class="form-control">
         </div>
-        <div class="col-md-3 col-lg-2">
+        <div class="col-md-4 col-xl-3">
             <button class="btn btn-darkx w-100"><i class="bi bi-search"></i> Cari</button>
         </div>
     </form>
@@ -52,14 +52,14 @@
             @forelse($laporan as $item)
                 @php($pembahasan = $item->pembahasan_konseling)
                 <tr>
-                    <td>{{ \Carbon\Carbon::parse($item->tanggal_konseling ?: $item->tgl_input)->translatedFormat('l, d-m-Y') }}<br><small class="text-muted">{{ $item->waktu_konseling ? substr($item->waktu_konseling, 0, 5) : '-' }}</small></td>
-                    <td>{{ $item->nama_siswa }}</td><td class="text-nowrap" style="min-width:78px">{{ $item->kelas }}</td>
+                    <td>{{ \Carbon\Carbon::parse($item->tanggal_konseling ?: $item->tgl_input)->translatedFormat('l') }}, <span class="text-nowrap">{{ \Carbon\Carbon::parse($item->tanggal_konseling ?: $item->tgl_input)->format('d-m-Y') }}</span><br><small class="text-muted">{{ $item->waktu_konseling ? substr($item->waktu_konseling, 0, 5) : '-' }}</small></td>
+                    <td>{{ $item->nama_siswa }}</td><td class="text-nowrap">{{ $item->kelas }}</td>
                     <td>{{ $item->nama_kategori ?? '-' }}</td>
                     <td>{{ \Illuminate\Support\Str::limit($item->topik_konseling ?: '-', 35) }}</td>
                     <td><span class="badge text-bg-{{ $item->warna ?: 'secondary' }}">{{ $item->nama_status ?: '-' }}</span></td>
                     <td>
                         @if($item->lampiran)
-                            <a href="{{ asset('storage/'.$item->lampiran) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary"><i class="bi bi-paperclip"></i> Lihat</a>
+                            <a href="{{ \App\Support\Lampiran::url($item->lampiran) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary"><i class="bi bi-paperclip"></i> Lihat</a>
                         @else
                             <span class="text-muted">-</span>
                         @endif

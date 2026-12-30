@@ -1,0 +1,168 @@
+/*
+ * Tata letak dan skala huruf untuk semua layar. Dimuat paling akhir, setelah responsive.css.
+ * Tujuan: isi memenuhi layar, tidak ada kolom terpotong, dan ukuran huruf seragam.
+ */
+:root{--f-judul:clamp(24px,1.1vw + 17px,32px);--f-panel:clamp(18px,.4vw + 15.5px,22px);--f-sub:16px}
+
+/* ---------- Skala huruf ---------- */
+html body :is(.title,.history-title),html body .content [style*="font-size:34px"],html body .content>.mb-4>[style*="font-size:32px"]{font-size:var(--f-judul)!important;line-height:1.2!important}
+html body :is(.mock-panel-title,.student-panel-title,.history-panel-title,.kategori-panel-title,.booking-detail-title,.detail-section-title,.chat-side-title),
+html body .cardx :is(h4,h5),
+html body .content .fw-bold:is([style*="font-size:20px"],[style*="font-size:22px"]){font-size:var(--f-panel)!important;line-height:1.3}
+html body :is(.subtitle,.booking-subtitle,.history-subtitle){font-size:var(--f-sub);line-height:1.45}
+html body :is(.student-panel-sub,.history-panel-sub,.booking-detail-sub){font-size:15px;line-height:1.45}
+html body .booking-hero-main strong{font-size:var(--f-panel)}
+html body :is(.table,.history-table,.student-booking-table,.kategori-table) :is(th,td){font-size:16px}
+html body .table small{font-size:14px}
+html body .badge{font-size:13px}
+html body .content{overflow-wrap:break-word}
+
+/* ---------- Isi memenuhi tinggi layar ---------- */
+html body .main{display:flex;flex-direction:column}
+html body .content{flex:1 0 auto;display:flex;flex-direction:column;width:100%;min-width:0}
+html body .content>*{flex:none;min-width:0}
+html body .content>:is(.cardx,.booking-form-card,.booking-detail-card,.kategori-crud-page,.kategori-form-page,.history-layout,.respon-clean-page,.student-chat-page,.student-room-shell,.history-chat-page):last-of-type{flex:1 0 auto}
+html body :is(.kategori-crud-page,.kategori-form-page){display:flex;flex-direction:column;margin-top:0}
+html body :is(.kategori-crud-page>.kategori-panel,.kategori-form-page>.kategori-form-panel-single){flex:1 0 auto}
+html body .history-layout.no-detail{align-items:stretch}
+
+/* Kolom terakhir yang sendirian melebar mengisi sisa baris */
+html body .jadwal-detail-card .row>.col-md-6:last-child:nth-child(odd){width:100%}
+@media(min-width:768px){
+    html body .cardx form .row>.col-md-4:last-child:nth-child(3n+1){width:100%}
+    html body .cardx form .row>.col-md-4:last-child:nth-child(3n+2){width:66.6667%}
+}
+
+/* Dashboard siswa: kedua kolom sama tinggi */
+html body .siswa-dash-bawah>div{display:flex;flex-direction:column}
+html body .siswa-dash-bawah>div>.student-panel{height:auto!important}
+html body .siswa-dash-bawah>div>.student-panel:last-child{flex:1 0 auto;display:flex;flex-direction:column}
+html body .siswa-dash-bawah .student-panel>.d-flex:last-child{margin-top:auto!important;padding-top:20px}
+html body .siswa-dash-bawah .edu-grid{flex:1 0 auto}
+@media(min-width:1200px){html body .siswa-dash-bawah:last-of-type{flex:1 0 auto}}
+
+/* Kuesioner: kolom samping ikut turun saat pertanyaan digulir */
+@media(min-width:1200px) and (min-height:760px){html body .kues-samping{position:sticky;top:94px;align-self:flex-start}}
+
+/* ---------- Obrolan ---------- */
+@media(min-width:901px){
+    html body .student-room-shell{padding-bottom:0}
+    html body .student-room-layout{height:calc(100vh - 74px);height:calc(100dvh - var(--top-h,74px));min-height:480px;border-radius:0}
+    html body :is(.room-side,.room-main){min-height:0;overflow-y:auto}
+    html body .room-body{min-height:0}
+}
+@media(min-width:901px) and (max-width:1100px){html body .student-room-layout{grid-template-columns:290px minmax(0,1fr)}}
+@media(max-width:900px){
+    /* Ruang obrolan siswa: rincian diringkas supaya percakapan langsung terlihat */
+    html body .student-room-shell{display:flex;flex-direction:column;padding-bottom:0}
+    html body .student-room-layout{flex:1 0 auto;grid-template-rows:auto minmax(0,1fr);border:0;border-radius:0}
+    html body .room-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+    html body .room-side>.fw-bold{grid-column:1/-1;margin:0!important}
+    html body .room-side>.room-info-card{margin:0;padding:10px 12px}
+    html body .room-side>.btn{margin:0!important}
+    html body .room-head{padding:10px 14px}
+}
+@media(min-width:601px) and (max-width:900px){html body .room-side{grid-template-columns:repeat(4,minmax(0,1fr))}html body .room-side>.btn{grid-column:span 2}}
+/* Riwayat kosong tidak perlu panel setinggi layar */
+html body .history-detail-panel>.history-read-note:only-of-type,html body .history-detail-panel>.history-read-note.py-5{flex:1;display:flex;align-items:center;justify-content:center}
+@media(max-width:1100px){
+    html body .history-summary-panel:not(:has(.history-room-link)){height:auto;min-height:0}
+    html body .history-detail-panel:not(:has(.history-read-box)){height:auto;min-height:220px}
+    html body .history-chat-page{display:flex;flex-direction:column}
+    html body .history-chat-grid{flex:1 0 auto;grid-template-rows:auto 1fr}
+}
+
+/* ---------- Tablet, laptop kecil, dan ponsel landscape ---------- */
+@media(min-width:601px) and (max-width:1199px){
+    html body :is(.table,.history-table,.kategori-table,.student-booking-table) :is(th,td){font-size:15px;padding:10px 8px}
+    html body.role-admin .data-user-table :is(th,td){white-space:normal}
+    html body.role-admin .data-user-table td:last-child,html body .data-user-table td:last-child{white-space:nowrap}
+    html body .kategori-search-card{min-width:0}
+    html body .kategori-summary-card{min-width:200px}
+}
+@media(min-width:760px) and (max-width:1199px){
+    /* Kartu ringkasan empat sejajar, panel dua sejajar */
+    html body .row>div:has(>.stat),html body .row>div:has(>.student-stat-card){width:25%}
+    html body .row:has(>div>.stat),html body .row:has(>div>.student-stat-card){--bs-gutter-x:14px}
+    html body :is(.stat,.student-stat-card){padding:14px 12px;gap:10px!important;height:100%;min-height:88px}
+    html body .stat .mock-menu-icon,html body .student-stat-icon{width:42px!important;height:42px!important;min-width:42px;flex:none;font-size:20px!important;margin:0}
+    html body .stat small,html body .student-stat-card h6{font-size:14px;line-height:1.25}
+    html body .stat h2{font-size:24px;margin-top:2px}
+    html body .guru-dash .row>.col-xl-6{width:50%}
+    html body .row:has(>div>.calendar-panel)>div{width:50%}
+    html body .calendar-panel .calendar-card{padding:12px}
+    html body .calendar-panel :is(.calendar-days,.calendar-dates){gap:4px}
+}
+/* Slot waktu mengisi tinggi panel di samping kalender */
+@media(min-width:760px){
+    html body .slot-panel{display:flex;flex-direction:column}
+    html body .slot-list:not(.hidden){flex:1;grid-auto-rows:minmax(40px,1fr);max-height:none;padding-right:0}
+}
+@media(max-width:759px){
+    html body .slot-list:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;padding-right:0}
+    html body .slot-item{justify-content:center}
+    html body .slot-item:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* ---------- Ponsel portrait ---------- */
+@media(max-width:600px){
+    html body .tabel-kartu tbody td{font-size:15px;padding-left:38%}
+    html body .tabel-kartu tbody td::before{width:35%;font-size:14px}
+    html body .kategori-summary-card{width:100%}
+    html body .jadwal-detail-card .row>.col-md-6{width:50%}
+    html body .jadwal-detail-card .row{--bs-gutter-x:10px;--bs-gutter-y:10px}
+    html body .detail-field{height:100%;padding:12px}
+    html body .validation-actions>*{flex:1 1 auto}
+    html body .validation-actions .btn{width:100%}
+    html body .kategori-form-panel-single .btn{flex:1;white-space:nowrap}
+    html body .guru-dash .mock-panel-title{margin-bottom:0}
+}
+
+/* Ponsel landscape: layar pendek, jarak dirapatkan */
+@media(max-width:1024px) and (max-height:500px) and (orientation:landscape){
+    :root{--f-judul:23px;--f-panel:18px;--f-sub:15px}
+    html body .subtitle{margin-bottom:14px}
+    html body :is(.cardx,.student-panel,.booking-panel,.booking-form-card,.history-panel,.kues-panel,.kategori-panel){padding:16px 18px}
+}
+
+/* ---------- Penyelarasan jarak dan judul ---------- */
+html body .content>.mb-4>:last-child{margin-bottom:0}
+html body .history-layout{align-items:stretch}
+
+/* Nama siswa di kepala obrolan selalu terbaca; label pindah baris bila sempit */
+@media(max-width:1399px){
+    html body .chat-main-header{flex-wrap:wrap;gap:8px 12px!important}
+    html body .chat-main-header .chat-user-info{flex:1 1 220px!important}
+    html body .chat-main-header .chat-student-info{min-width:0;flex:1}
+}
+@media(min-width:601px) and (max-width:759px){
+    html body .table :is(th,td){font-size:14px;padding:9px 5px}
+    html body .table .badge{font-size:12px}
+}
+/* Rincian booking di bawah daftar, isiannya dua kolom */
+@media(max-width:1399px){html body .history-layout{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:601px) and (max-width:1399px){html body .history-layout .booking-detail-card .row>.col-12{width:50%}}
+@media(min-width:601px) and (max-width:991px){html body .booking-form-card .row>.col-lg-4{width:50%}}
+@media(max-width:1399px){html body .history-layout:not(.no-detail){grid-template-rows:auto 1fr}}
+
+/* Ponsel kecil landscape: dua kolom, bukan satu kolom melebar */
+@media(min-width:601px) and (max-width:767px){
+    html body .row>div:is(:has(>.stat),:has(>.student-stat-card)){width:50%}
+    html body .row:is(:has(>div>.stat),:has(>div>.student-stat-card)){--bs-gutter-x:14px;--bs-gutter-y:14px}
+    html body :is(.stat,.student-stat-card){padding:12px 16px;min-height:0;height:100%}
+    html body .cardx .row>:is(.col-md-4,.col-md-6){width:50%}
+    html body .cardx form.row>.col-md-4:last-child:nth-child(4),html body .cardx form .row>.col-md-4:last-child:nth-child(odd){width:100%}
+    html body .cardx .row>.col-md-10{width:78%}
+    html body .cardx .row>.col-md-2{width:22%}
+}
+
+/* Safari memotong teks pilihan bila padding atas-bawah dipakai bersama tinggi tetap */
+html body select.history-filter{
+    -webkit-appearance:none;appearance:none;padding:0 38px 0 14px;line-height:1.3;
+    background:#fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%233d4c50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right 14px center/14px;
+}
+html body .guru-status-card .mock-panel-title{font-size:var(--f-panel)!important}
+@media(max-width:600px){
+    html body .chat-main-header>.d-flex{gap:5px!important}
+    html body .chat-main-header .topic-badge,html body .chat-main-header .end-chat-btn{padding:5px 7px!important;font-size:12px!important}
+}

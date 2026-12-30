@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
     <meta name="theme-color" content="#134e4a">
     <title>Login</title>
+    <link rel="preload" href="/vendor/figtree/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/vendor/figtree/figtree.css" rel="stylesheet">
     <link href="/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root{
@@ -19,7 +21,7 @@
         body{
             margin:0;
             min-height:100vh;
-            font-family:"Times New Roman",Times,serif;
+            font-family:Figtree,system-ui,sans-serif;
             background:#f4f8f7;
             color:var(--text);
         }
@@ -134,7 +136,7 @@
             border:1px solid #dfe9e7;
             border-radius:12px;
             padding-left:48px;
-            font-family:"Times New Roman",Times,serif;
+            font-family:Figtree,system-ui,sans-serif;
             background:#fff;
         }
         input,input:focus,.form-control,.form-control:focus{
@@ -195,7 +197,7 @@
             color:#fff;
             font-size:21px;
             font-weight:bold;
-            font-family:"Times New Roman",Times,serif;
+            font-family:Figtree,system-ui,sans-serif;
         }
         .btn-login:hover{background:#134e4a}
         @media(max-width:900px){

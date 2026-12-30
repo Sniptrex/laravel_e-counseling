@@ -30,7 +30,7 @@
     .chat-bubble.other{background:#fff;border:1px solid #dfe9e7;border-bottom-left-radius:5px;color:#3d4c50}
     .chat-bubble.me{background:#d9ece9;color:#1f2a2e;border:1px solid #a9d2cc;margin-left:auto;border-bottom-right-radius:5px}
     .chat-bubble::after{content:"";display:block;clear:both}
-    .chat-time{display:inline-block;float:right;font-size:10px;opacity:.72;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
+    .chat-time{display:inline-block;float:right;font-size:12px;opacity:.8;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
     .chat-reminder{display:flex;align-items:center;gap:10px;padding:12px 22px;background:#fef3ec;border-top:1px solid #fde6da;color:#9a4a1f;font-size:14px;font-weight:600}
     .chat-reminder-close{margin-left:auto;border:0;background:transparent;color:#9a4a1f;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
     .chat-reminder-close:hover{background:#fde6da}

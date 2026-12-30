@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
     <meta name="theme-color" content="#134e4a">
     <title>Lupa Password</title>
+    <link rel="preload" href="/vendor/figtree/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/vendor/figtree/figtree.css" rel="stylesheet">
     <link href="/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root{
@@ -17,7 +19,7 @@
         body{
             margin:0;
             min-height:100vh;
-            font-family:"Times New Roman",Times,serif;
+            font-family:Figtree,system-ui,sans-serif;
             background:#f4f8f7;
             color:#1f2a2e;
         }

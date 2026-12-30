@@ -56,7 +56,7 @@
 
 <style>
     .kategori-form-page{margin-top:22px}
-    .kategori-form-panel-single{max-width:760px;background:#fff;border:1px solid #dfe9e7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
+    .kategori-form-panel-single{background:#fff;border:1px solid #dfe9e7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
     .kategori-panel-title{font-size:22px;font-weight:800;color:#1f2a2e}
     .btn-darkx{background:#0f766e;color:#fff;border:0;border-radius:8px}
     .btn-darkx:hover{background:#115e59;color:#fff}

@@ -75,7 +75,7 @@
     .room-bubble.other{background:#fff;border:1px solid #dfe9e7;border-bottom-left-radius:5px;color:#3d4c50}
     .room-bubble.me{background:#d9ece9;color:#1f2a2e;border:1px solid #a9d2cc;margin-left:auto;border-bottom-right-radius:5px}
     .room-bubble::after{content:"";display:block;clear:both}
-    .room-time{display:inline-block;float:right;font-size:10px;opacity:.72;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
+    .room-time{display:inline-block;float:right;font-size:12px;opacity:.8;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
     .room-reply{display:flex;gap:10px;align-items:center;border-top:1px solid #dfe9e7;padding:18px 22px;background:#fff}
     .room-reply input{border:1px solid #dfe9e7;border-radius:12px;height:46px;padding:0 15px;flex:1;font-size:16px;line-height:1.3}
     .room-reply input::placeholder{font-size:16px}

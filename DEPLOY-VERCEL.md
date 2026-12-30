@@ -26,6 +26,6 @@ php artisan migrate --seed --force
 
 Setiap ada migrasi baru, jalankan `php artisan migrate --force` (tanpa `--seed`) ke database
 online sebelum deploy.
-Pengecualian: tabel `foto_profil` dibuat otomatis saat server menyala (lihat `Dockerfile.vercel`).
+Pengecualian: tabel `foto_profil`, `lampiran`, dan `kehadiran` dibuat otomatis saat server menyala (lihat `Dockerfile.vercel`).
 
-Catatan: foto profil tersimpan di database. Lampiran yang diunggah belum tersimpan permanen di Vercel.
+Catatan: foto profil dan lampiran tersimpan di database.

@@ -45,7 +45,7 @@
             @forelse($items as $item)
                 <tr>
                     <td><span class="badge text-bg-success">{{ $item->id_kuesioner }}</span></td>
-                    <td style="white-space:normal;min-width:420px">{{ $item->pertanyaan }}</td>
+                    <td style="white-space:normal;min-width:min(420px,30vw)">{{ $item->pertanyaan }}</td>
                     <td><span class="badge text-bg-info">{{ $item->kategori ?? 'Umum' }}</span></td>
                     <td>{{ $item->bobot }}</td>
                     <td class="text-nowrap">

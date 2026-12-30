@@ -5,7 +5,7 @@
 <p class="subtitle">Guru BK melihat daftar seluruh obrolan siswa.</p>
 <div class="cardx">
     <form method="get" action="{{ route('chat.history') }}" class="mb-4">
-        <div class="input-group" style="max-width:620px;border:1px solid #dfe9e7;border-radius:12px;overflow:hidden;background:#f4f8f7">
+        <div class="input-group" style="border:1px solid #dfe9e7;border-radius:12px;overflow:hidden;background:#f4f8f7">
             <span class="input-group-text border-0 bg-transparent"><i class="bi bi-search"></i></span>
             <input
                 type="search"
@@ -93,7 +93,7 @@
     .history-bubble.guru{background:#eaf1f0;color:#3d4c50;border-bottom-left-radius:5px}
     .history-bubble.siswa{background:#d9ece9;color:#1f2a2e;border:1px solid #a9d2cc;margin-left:auto;border-bottom-right-radius:5px}
     .history-bubble::after{content:"";display:block;clear:both}
-    .history-bubble-time{display:inline-block;float:right;font-size:10px;opacity:.72;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
+    .history-bubble-time{display:inline-block;float:right;font-size:12px;opacity:.8;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
     .history-read-note{border:1px solid #dfe9e7;border-radius:10px;padding:12px 14px;color:#5d6d70;font-size:14px;margin-top:14px;background:#fff}
     @media(max-width:1100px){.history-chat-grid{grid-template-columns:1fr;height:auto}.history-summary-panel,.history-detail-panel{height:620px}.history-chat-page{margin:-24px -18px;padding:24px 18px}}
 </style>
@@ -102,19 +102,19 @@
     <div class="history-subtitle">Menampilkan daftar ringkas obrolan. Pilih salah satu riwayat untuk melihat seluruh teks dan media chat.</div>
 
     <div class="row g-4 mb-4">
-        <div class="col-md-6 col-xl-3">
+        <div class="col-4">
             <div class="history-stat">
                 <div class="history-stat-icon" style="background:#d9ece9;color:#0f766e"><i class="bi bi-chat-square-text"></i></div>
                 <div><div class="history-stat-number">{{ (int) ($historyCounts->total ?? 0) }}</div><div class="history-stat-label">Total Riwayat</div></div>
             </div>
         </div>
-        <div class="col-md-6 col-xl-3">
+        <div class="col-4">
             <div class="history-stat">
                 <div class="history-stat-icon" style="background:#d9ece9;color:#0f766e"><i class="bi bi-chat-left-text"></i></div>
                 <div><div class="history-stat-number">{{ (int) ($historyCounts->konseling ?? 0) }}</div><div class="history-stat-label">Konseling Chat</div></div>
             </div>
         </div>
-        <div class="col-md-6 col-xl-3">
+        <div class="col-4">
             <div class="history-stat">
                 <div class="history-stat-icon" style="background:#fde6da;color:#9a4a1f"><i class="bi bi-chat-heart"></i></div>
                 <div><div class="history-stat-number">{{ (int) ($historyCounts->ecurhat ?? 0) }}</div><div class="history-stat-label">E-Curhat</div></div>

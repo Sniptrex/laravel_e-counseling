@@ -91,6 +91,7 @@
         font-size:17px !important;
         margin-right:4px !important;
     }
+    .chat-student-info .student-meta .dot.offline{color:#8a9b9b !important}
     .chat-main-header > .d-flex{
         flex-shrink:0 !important;
         gap:7px !important;
@@ -106,12 +107,12 @@
     }
     .chat-main-header .end-chat-btn{
         min-width:116px !important;
-        max-width:124px !important;
+        max-width:none !important;
         padding:8px 9px !important;
-        line-height:1.12 !important;
+        line-height:1.15 !important;
         justify-content:center !important;
         gap:5px !important;
-        white-space:normal !important;
+        white-space:nowrap !important;
         text-align:center !important;
     }
 
@@ -206,8 +207,12 @@
                         <div class="chat-student-info">
                             <div class="student-name">{{ (!empty($activeRoom->is_anonim) ? 'Anonim' : $activeRoom->nama_siswa) }}</div>
                             <div class="student-meta">
-                                <span class="dot">●</span>Online
-                                @if(empty($activeRoom->is_anonim))
+                                @if(!empty($activeRoom->is_anonim))
+                                    {{-- Status online bisa membocorkan identitas siswa anonim. --}}
+                                    <span>Identitas disembunyikan</span>
+                                @else
+                                    @php($kehadiran = \App\Support\Kehadiran::status('siswa', $activeRoom->id_siswa))
+                                    <span class="dot {{ $kehadiran['online'] ? '' : 'offline' }}">●</span>{{ $kehadiran['label'] }}
                                     <span> • Kelas {{ $activeRoom->kelas }}</span>
                                 @endif
                             </div>
@@ -219,7 +224,7 @@
                         @if($activeRoom->status_room !== 'Selesai')
                             <form method="post" action="{{ route('guru.respon.akhiri', $activeRoom->id_obrolan) }}" onsubmit="return confirm('Akhiri obrolan ini?')">
                                 @csrf
-                                <button class="end-chat-btn" type="submit"><i class="bi bi-x-circle"></i><span>Akhiri<br>Obrolan</span></button>
+                                <button class="end-chat-btn" type="submit"><i class="bi bi-x-circle"></i><span>Akhiri Obrolan</span></button>
                             </form>
                         @else
                             <span class="badge text-bg-secondary">Obrolan Selesai</span>
@@ -242,7 +247,7 @@
                         <div class="bubble-row {{ $mine ? 'me' : '' }}">
                             @if(!$mine)
                                 @php($msgInitials = collect(explode(' ', trim((!empty($activeRoom->is_anonim) ? 'Anonim' : $activeRoom->nama_siswa))))->filter()->map(fn($x) => mb_substr($x,0,1))->take(2)->implode(''))
-                                <div class="chat-avatar" style="width:34px;height:34px;font-size:11px">{{ strtoupper($msgInitials ?: 'S') }}</div>
+                                <div class="chat-avatar" style="width:34px;height:34px;font-size:12px">{{ strtoupper($msgInitials ?: 'S') }}</div>
                             @endif
                             <div class="bubble {{ $mine ? 'me' : '' }}">
                                 {{ $m->isi_pesan }}

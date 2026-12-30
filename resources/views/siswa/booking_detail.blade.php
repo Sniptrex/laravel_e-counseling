@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('content')
 <style>
-    .booking-detail-card{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:28px 28px 18px;box-shadow:0 2px 8px rgba(19,78,74,.04);max-width:720px}
+    .booking-detail-card{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:28px 28px 18px;box-shadow:0 2px 8px rgba(19,78,74,.04)}
     .booking-detail-title{font-size:28px;font-weight:700;line-height:1.2}
     .booking-detail-sub{font-size:16px;color:#5d6d70;margin-top:6px;margin-bottom:18px}
     .booking-hero{display:flex;align-items:center;gap:16px;border:1px solid #dfe9e7;border-radius:16px;padding:16px 18px;background:#f4f8f7;margin-bottom:14px}

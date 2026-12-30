@@ -53,7 +53,7 @@
                 <label class="form-label">Lampiran Baru (opsional, maks. 2 MB)</label>
                 <input name="lampiran" type="file" class="form-control">
                 @if($laporan->lampiran)
-                    <a href="{{ asset('storage/'.$laporan->lampiran) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary mt-2"><i class="bi bi-paperclip"></i> Lihat lampiran saat ini</a>
+                    <a href="{{ \App\Support\Lampiran::url($laporan->lampiran) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary mt-2"><i class="bi bi-paperclip"></i> Lihat lampiran saat ini</a>
                 @endif
             </div>
         </div>

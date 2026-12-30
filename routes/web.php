@@ -1,9 +1,10 @@
 <?php
 use App\Support\FotoProfil;
+use App\Support\Kehadiran;
+use App\Support\Lampiran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/lupa-password', function (Request $request) {
@@ -123,6 +124,8 @@ Route::middleware('session.auth')->group(function () {
                 ->update(['logged_out_at' => now()]);
         }
 
+        Kehadiran::keluar(auth_role(), (string) auth_id());
+
         session()->flush();
         $r->session()->invalidate();
         $r->session()->regenerateToken();
@@ -185,6 +188,21 @@ Route::middleware('session.auth')->group(function () {
             'Cache-Control' => 'private, max-age=31536000, immutable',
         ]);
     })->name('profile.photo.show');
+
+    Route::get('/lampiran/{id}', function ($id) {
+        abort_unless(Lampiran::bolehDibuka($id, auth_role(), auth_id()), 404);
+        $lampiran = DB::table('lampiran')->where('id', $id)->first();
+        abort_if(! $lampiran, 404);
+
+        // Selain gambar dan PDF selalu diunduh, tidak dirender browser.
+        $tampil = in_array($lampiran->mime, ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'], true);
+
+        return response()->streamDownload(fn () => print(base64_decode($lampiran->isi)), $lampiran->nama, [
+            'Content-Type' => $tampil ? $lampiran->mime : 'application/octet-stream',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=3600',
+        ], $tampil ? 'inline' : 'attachment');
+    })->whereUuid('id')->name('lampiran.show');
 
     Route::delete('/profil/foto', function () {
         $role = auth_role();
@@ -611,8 +629,16 @@ Route::middleware('session.auth')->group(function () {
         Route::delete('/data-user/{role}/{id}', function ($role, $id) {
             $user = DB::table($role === 'guru' ? 'guru_bk' : 'siswa')->where($role === 'guru' ? 'id_guru' : 'id_siswa', $id);
             $foto = $user->value('foto_profile');
+            // Obrolan dan laporan ikut terhapus (cascade), jadi catat lampirannya lebih dulu.
+            $kolom = $role === 'guru' ? 'id_guru' : 'id_siswa';
+            $lampiran = DB::table('pesan_obrolan')
+                ->join('obrolan', 'obrolan.id_obrolan', '=', 'pesan_obrolan.id_obrolan')
+                ->where('obrolan.'.$kolom, $id)
+                ->pluck('pesan_obrolan.lampiran')
+                ->merge(DB::table('laporan_konseling')->where($kolom, $id)->pluck('lampiran'));
             $user->delete();
             FotoProfil::hapus($foto);
+            Lampiran::hapus($lampiran);
             return back()->with('success', 'Data user berhasil dihapus.');
         })->name('users.destroy');
     });
@@ -704,6 +730,10 @@ Route::middleware('session.auth')->group(function () {
                 $statusAsal = $d['id_status_booking'] === 'ST001' ? 'ST003' : 'ST002';
                 if ($booking->id_status_booking !== $statusAsal) {
                     return 'Status booking ini sudah berubah sebelumnya. Muat ulang halaman untuk melihat status terbaru.';
+                }
+
+                if ($d['id_status_booking'] === 'ST001' && \Carbon\Carbon::parse($booking->tgl_rencana_pertemuan)->isFuture()) {
+                    return 'Booking belum dapat ditandai selesai karena jadwal pertemuannya belum dilalui.';
                 }
 
                 $slotTerisi = $d['id_status_booking'] === 'ST003' && DB::table('booking_jadwal')
@@ -847,7 +877,7 @@ Route::middleware('session.auth')->group(function () {
                 ->leftJoin('laporan_konseling', 'laporan_konseling.id_booking', '=', 'booking_jadwal.id_booking')
                 ->leftJoin('kategori_kasus', 'kategori_kasus.nama_kategori', '=', 'booking_jadwal.jenis_konseling')
                 ->where('booking_jadwal.id_guru', auth_id())
-                ->where('booking_jadwal.id_status_booking', 'ST003')
+                ->whereIn('booking_jadwal.id_status_booking', ['ST003', 'ST001'])
                 ->where('booking_jadwal.tgl_rencana_pertemuan', '<=', now())
                 ->whereNull('laporan_konseling.id_hasil')
                 ->select(
@@ -923,7 +953,7 @@ Route::middleware('session.auth')->group(function () {
                 ->leftJoin('laporan_konseling', 'laporan_konseling.id_booking', '=', 'booking_jadwal.id_booking')
                 ->leftJoin('kategori_kasus', 'kategori_kasus.nama_kategori', '=', 'booking_jadwal.jenis_konseling')
                 ->where('booking_jadwal.id_guru', auth_id())
-                ->where('booking_jadwal.id_status_booking', 'ST003')
+                ->whereIn('booking_jadwal.id_status_booking', ['ST003', 'ST001'])
                 ->where('booking_jadwal.tgl_rencana_pertemuan', '<=', now())
                 ->whereNull('laporan_konseling.id_hasil')
                 ->select(
@@ -1019,7 +1049,7 @@ Route::middleware('session.auth')->group(function () {
                     ->leftJoin('laporan_konseling', 'laporan_konseling.id_booking', '=', 'booking_jadwal.id_booking')
                     ->where('booking_jadwal.id_booking', $d['id_booking'])
                     ->where('booking_jadwal.id_guru', auth_id())
-                    ->where('booking_jadwal.id_status_booking', 'ST003')
+                    ->whereIn('booking_jadwal.id_status_booking', ['ST003', 'ST001'])
                     ->whereNull('laporan_konseling.id_hasil')
                     ->select('booking_jadwal.id_siswa', 'booking_jadwal.tgl_rencana_pertemuan', 'kategori_kasus.id_kategori')
                     ->first();
@@ -1103,7 +1133,7 @@ Route::middleware('session.auth')->group(function () {
 
             $lampiranPath = null;
             if ($r->hasFile('lampiran')) {
-                $lampiranPath = $r->file('lampiran')->store('lampiran-konseling', 'public');
+                $lampiranPath = Lampiran::simpan($r->file('lampiran'));
             }
 
             DB::table('laporan_konseling')->insert([
@@ -1191,19 +1221,23 @@ Route::middleware('session.auth')->group(function () {
                 'id_status' => $statusSelesai,
             ];
 
+            $lampiranLama = null;
             if ($r->hasFile('lampiran')) {
                 $lampiranLama = DB::table('laporan_konseling')->where('id_hasil', $id)->where('id_guru', auth_id())->value('lampiran');
-                $updateLaporan['lampiran'] = $r->file('lampiran')->store('lampiran-konseling', 'public');
-                if ($lampiranLama) Storage::disk('public')->delete($lampiranLama);
+                $updateLaporan['lampiran'] = Lampiran::simpan($r->file('lampiran'));
             }
 
             DB::table('laporan_konseling')->where('id_hasil', $id)->where('id_guru', auth_id())->update($updateLaporan);
+            Lampiran::hapus([$lampiranLama]);
 
             return redirect()->route('guru.laporan')->with('success', 'Data laporan konseling berhasil diperbarui.');
         })->name('guru.laporan.update');
 
         Route::delete('/data-laporan-konseling/{id}', function ($id) {
-            DB::table('laporan_konseling')->where('id_hasil', $id)->where('id_guru', auth_id())->delete();
+            $laporan = DB::table('laporan_konseling')->where('id_hasil', $id)->where('id_guru', auth_id());
+            $lampiran = $laporan->value('lampiran');
+            $laporan->delete();
+            Lampiran::hapus([$lampiran]);
             return back()->with('success', 'Laporan konseling berhasil dihapus.');
         })->name('guru.laporan.destroy');
 
@@ -1514,11 +1548,10 @@ Route::middleware('session.auth')->group(function () {
             foreach ($pages as $idx => $i) {
                 $content = "0.65 w\n";
                 $attachmentImage = null;
-                $attachmentPath = $i && $i->lampiran ? storage_path('app/public/'.$i->lampiran) : null;
-                $attachmentName = $attachmentPath ? basename($i->lampiran) : null;
+                $attachment = $i ? Lampiran::ambil($i->lampiran) : null;
 
-                if ($attachmentPath && is_file($attachmentPath)) {
-                    $attachmentData = file_get_contents($attachmentPath);
+                if ($attachment) {
+                    ['nama' => $attachmentName, 'isi' => $attachmentData] = $attachment;
                     $embeddedFileNo = $objectNo++;
                     $fileSpecNo = $objectNo++;
                     $safeAttachmentName = $escapePdf(($i->id_hasil ?: 'laporan').'-'.$attachmentName);
@@ -1527,7 +1560,7 @@ Route::middleware('session.auth')->group(function () {
                     $objects[$fileSpecNo] = "<< /Type /Filespec /F ({$safeAttachmentName}) /UF ({$safeAttachmentName}) /Desc (Lampiran laporan konseling) /EF << /F {$embeddedFileNo} 0 R /UF {$embeddedFileNo} 0 R >> >>";
                     $embeddedAttachments[] = [$safeAttachmentName, $fileSpecNo];
 
-                    $extension = strtolower(pathinfo($attachmentPath, PATHINFO_EXTENSION));
+                    $extension = strtolower(pathinfo($attachmentName, PATHINFO_EXTENSION));
                     if (in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) && extension_loaded('gd')) {
                         $sourceImage = @imagecreatefromstring($attachmentData);
                         if ($sourceImage !== false) {
@@ -1574,9 +1607,9 @@ Route::middleware('session.auth')->group(function () {
                 $topikKonseling = $i ? ($i->topik_konseling ?: '-') : '-';
                 $pembahasanKonseling = $i ? ($i->pembahasan_konseling ?: '-') : 'Belum ada laporan berstatus Selesai.';
                 $tindakLanjut = $i ? ($i->rencana_tindak_lanjut ?: '-') : '-';
-                $lampiran = $attachmentPath && is_file($attachmentPath)
-                    ? $attachmentName
-                    : ($i && $i->lampiran ? 'File lampiran tidak ditemukan: '.basename($i->lampiran) : '-');
+                $lampiran = $attachment
+                    ? $attachment['nama']
+                    : ($i && $i->lampiran ? 'File lampiran tidak ditemukan' : '-');
 
                 $rows = [
                     ['1.', 'ID Laporan', $idHasil],
@@ -2162,7 +2195,7 @@ Route::middleware('session.auth')->group(function () {
             ]);
 
             $lampiranChat = $r->hasFile('lampiran')
-                ? $r->file('lampiran')->store('lampiran-chat', 'public')
+                ? Lampiran::simpan($r->file('lampiran'))
                 : null;
 
             $id = make_id('RM', 'obrolan', 'id_obrolan');
@@ -2350,7 +2383,7 @@ Route::middleware('session.auth')->group(function () {
             }
 
             $lampiranChat = $r->hasFile('lampiran')
-                ? $r->file('lampiran')->store('lampiran-chat', 'public')
+                ? Lampiran::simpan($r->file('lampiran'))
                 : null;
 
             DB::table('pesan_obrolan')->insert([
