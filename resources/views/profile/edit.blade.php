@@ -5,12 +5,7 @@
     .profile-photo-action-btn{min-width:220px;font-size:16px;line-height:1.5}
 </style>
 @php
-    $profilePhotoUrl = null;
-    if (!empty($user->foto_profile)) {
-        $profilePhotoUrl = \Illuminate\Support\Str::startsWith($user->foto_profile, 'uploads/')
-            ? asset($user->foto_profile)
-            : asset('storage/'.$user->foto_profile);
-    }
+    $profilePhotoUrl = \App\Support\FotoProfil::url($user->foto_profile ?? null);
 @endphp
 <div class="title">Profil Pengguna</div>
 <p class="subtitle">Guru BK atau siswa dapat mengubah foto profil melalui halaman ini.</p>

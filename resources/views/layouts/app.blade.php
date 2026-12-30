@@ -1337,12 +1337,7 @@
         $loginNotifications = collect();
     }
 
-    $profilePhotoUrl = null;
-    if (!empty($profilePhoto)) {
-        $profilePhotoUrl = \Illuminate\Support\Str::startsWith($profilePhoto, 'uploads/')
-            ? asset($profilePhoto)
-            : asset('storage/'.$profilePhoto);
-    }
+    $profilePhotoUrl = \App\Support\FotoProfil::url($profilePhoto);
     $notificationVersion = hash('sha256', $loginNotifications->count().'|'.optional($loginNotifications->first())->tanggal.'|'.optional($loginNotifications->first())->event_id);
 @endphp
 

@@ -24,4 +24,7 @@ php artisan migrate --seed --force
 
 4. Redeploy di Vercel.
 
-Catatan: foto profil dan lampiran yang diunggah tidak tersimpan permanen di Vercel.
+Setiap ada migrasi baru, jalankan `php artisan migrate --force` (tanpa `--seed`) ke database
+online sebelum deploy.
+
+Catatan: foto profil tersimpan di database. Lampiran yang diunggah belum tersimpan permanen di Vercel.

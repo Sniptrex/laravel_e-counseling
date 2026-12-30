@@ -1,4 +1,5 @@
 <?php
+use App\Support\FotoProfil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -170,15 +171,7 @@ Route::middleware('session.auth')->group(function () {
 
         $currentPhoto = DB::table($table)->where($idColumn, auth_id())->value('foto_profile');
 
-        $uploadDir = public_path('uploads/foto-profil');
-        if (! is_dir($uploadDir)) {
-            mkdir($uploadDir, 0755, true);
-        }
-
-        $file = $r->file('foto_profile');
-        $fileName = now()->format('YmdHis') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-        $file->move($uploadDir, $fileName);
-        $newPhoto = 'uploads/foto-profil/' . $fileName;
+        $newPhoto = FotoProfil::simpan($r->file('foto_profile'));
 
         DB::table($table)->where($idColumn, auth_id())->update([
             'foto_profile' => $newPhoto,
@@ -189,16 +182,21 @@ Route::middleware('session.auth')->group(function () {
             'auth_photo_version' => now()->timestamp,
         ]);
 
-        if ($currentPhoto) {
-            if (str_starts_with($currentPhoto, 'uploads/') && file_exists(public_path($currentPhoto))) {
-                @unlink(public_path($currentPhoto));
-            } elseif (Storage::disk('public')->exists($currentPhoto)) {
-                Storage::disk('public')->delete($currentPhoto);
-            }
-        }
+        FotoProfil::hapus($currentPhoto);
 
         return redirect()->route('dashboard')->with('success', 'Foto profil berhasil diperbarui.');
     })->name('profile.update');
+
+    Route::get('/foto-profil/{id}', function ($id) {
+        $foto = DB::table('foto_profil')->where('id', $id)->first();
+        abort_if(! $foto, 404);
+
+        return response(base64_decode($foto->isi), 200, [
+            'Content-Type' => $foto->mime,
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=31536000, immutable',
+        ]);
+    })->name('profile.photo.show');
 
     Route::delete('/profil/foto', function () {
         $role = auth_role();
@@ -219,11 +217,7 @@ Route::middleware('session.auth')->group(function () {
             'foto_profile' => null,
         ]);
 
-        if (str_starts_with($currentPhoto, 'uploads/') && file_exists(public_path($currentPhoto))) {
-            @unlink(public_path($currentPhoto));
-        } elseif (Storage::disk('public')->exists($currentPhoto)) {
-            Storage::disk('public')->delete($currentPhoto);
-        }
+        FotoProfil::hapus($currentPhoto);
 
         session()->forget('auth_photo');
         session(['auth_photo_version' => now()->timestamp]);
@@ -421,7 +415,7 @@ Route::middleware('session.auth')->group(function () {
                     'email' => 'required|email|unique:guru_bk,email',
                     'no_hp' => 'required|string|max:15',
                     'password' => 'required|min:6|confirmed',
-                    'foto_profile' => 'nullable|image|max:2048',
+                    'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
                 ], [
                     'id_guru.unique' => 'Gagal menambahkan data. ID Guru/NIP sudah digunakan.',
                     'email.unique' => 'Gagal menambahkan data. Email sudah digunakan.',
@@ -444,7 +438,7 @@ Route::middleware('session.auth')->group(function () {
                     'email' => $d['email'],
                     'no_hp' => $d['no_hp'],
                     'password' => Hash::make($d['password']),
-                    'foto_profile' => $r->hasFile('foto_profile') ? $r->file('foto_profile')->store('foto-profil', 'public') : null,
+                    'foto_profile' => $r->hasFile('foto_profile') ? FotoProfil::simpan($r->file('foto_profile')) : null,
                     'created_at' => now(),
                 ]);
 
@@ -464,7 +458,7 @@ Route::middleware('session.auth')->group(function () {
                 'tempat_lahir' => 'nullable',
                 'tanggal_lahir' => 'nullable|date',
                 'password' => 'required|min:6|confirmed',
-                'foto_profile' => 'nullable|image|max:2048',
+                'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             ], [
                 'id_siswa.unique' => 'Gagal menambahkan data. ID Siswa/NISN sudah digunakan.',
                 'nama_siswa.unique' => 'Gagal menambahkan data. Nama siswa sudah digunakan.',
@@ -490,7 +484,7 @@ Route::middleware('session.auth')->group(function () {
                 'tempat_lahir' => $d['tempat_lahir'] ?? null,
                 'tanggal_lahir' => $d['tanggal_lahir'] ?? null,
                 'password' => Hash::make($d['password']),
-                'foto_profile' => $r->hasFile('foto_profile') ? $r->file('foto_profile')->store('foto-profil', 'public') : null,
+                'foto_profile' => $r->hasFile('foto_profile') ? FotoProfil::simpan($r->file('foto_profile')) : null,
                 'created_at' => now(),
             ]);
 
@@ -524,7 +518,7 @@ Route::middleware('session.auth')->group(function () {
                     'email' => 'required|email|unique:guru_bk,email,'.$id.',id_guru',
                     'no_hp' => 'required|string|max:15',
                     'password' => 'nullable|min:6',
-                    'foto_profile' => 'nullable|image|max:2048',
+                    'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
                 ], [
                     'required' => 'Data harus di isi',
                     'email' => 'Format email tidak valid',
@@ -551,10 +545,12 @@ Route::middleware('session.auth')->group(function () {
                     'no_hp' => $d['no_hp'],
                 ];
                 if ($r->filled('password')) $update['password'] = Hash::make($d['password']);
-                if ($r->hasFile('foto_profile')) $update['foto_profile'] = $r->file('foto_profile')->store('foto-profil', 'public');
+                if ($r->hasFile('foto_profile')) $update['foto_profile'] = FotoProfil::simpan($r->file('foto_profile'));
 
                 try {
+                    $fotoLama = DB::table('guru_bk')->where('id_guru', $id)->value('foto_profile');
                     DB::table('guru_bk')->where('id_guru', $id)->update($update);
+                    if (isset($update['foto_profile'])) FotoProfil::hapus($fotoLama);
                 } catch (\Throwable $e) {
                     return back()
                         ->withInput()
@@ -576,7 +572,7 @@ Route::middleware('session.auth')->group(function () {
                 'tempat_lahir' => 'nullable',
                 'tanggal_lahir' => 'nullable|date',
                 'password' => 'nullable|min:6',
-                'foto_profile' => 'nullable|image|max:2048',
+                'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             ], [
                 'required' => 'Data harus di isi',
                 'date' => 'Format tanggal tidak valid',
@@ -604,10 +600,12 @@ Route::middleware('session.auth')->group(function () {
                 'tanggal_lahir' => $d['tanggal_lahir'] ?? null,
             ];
             if ($r->filled('password')) $update['password'] = Hash::make($d['password']);
-            if ($r->hasFile('foto_profile')) $update['foto_profile'] = $r->file('foto_profile')->store('foto-profil', 'public');
+            if ($r->hasFile('foto_profile')) $update['foto_profile'] = FotoProfil::simpan($r->file('foto_profile'));
 
             try {
+                $fotoLama = DB::table('siswa')->where('id_siswa', $id)->value('foto_profile');
                 DB::table('siswa')->where('id_siswa', $id)->update($update);
+                if (isset($update['foto_profile'])) FotoProfil::hapus($fotoLama);
             } catch (\Throwable $e) {
                 return back()
                     ->withInput()
@@ -618,7 +616,10 @@ Route::middleware('session.auth')->group(function () {
         })->name('users.update');
 
         Route::delete('/data-user/{role}/{id}', function ($role, $id) {
-            DB::table($role === 'guru' ? 'guru_bk' : 'siswa')->where($role === 'guru' ? 'id_guru' : 'id_siswa', $id)->delete();
+            $user = DB::table($role === 'guru' ? 'guru_bk' : 'siswa')->where($role === 'guru' ? 'id_guru' : 'id_siswa', $id);
+            $foto = $user->value('foto_profile');
+            $user->delete();
+            FotoProfil::hapus($foto);
             return back()->with('success', 'Data user berhasil dihapus.');
         })->name('users.destroy');
     });

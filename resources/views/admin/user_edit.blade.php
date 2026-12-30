@@ -37,8 +37,8 @@
 
         <div class="mb-4 d-flex align-items-center gap-3">
             <div class="profile-photo-preview d-flex align-items-center justify-content-center bg-light">
-                @if(!empty($user->foto_profile))
-                    <img src="{{ asset('storage/'.$user->foto_profile) }}" alt="Foto Profil">
+                @if($fotoUrl = \App\Support\FotoProfil::url($user->foto_profile))
+                    <img src="{{ $fotoUrl }}" alt="Foto Profil">
                 @else
                     <i class="bi bi-person" style="font-size:38px;color:#94a3b8"></i>
                 @endif
