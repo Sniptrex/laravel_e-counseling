@@ -1,13 +1,13 @@
 @extends('layouts.app')
 @section('content')
 <style>
-    body, .main, .content { background:#fff !important; }
-    .respon-clean-page, .chat-mock-card, .chat-sidebar-panel, .chat-main-panel, .chat-conversation { background:#fff !important; }
+    body, .main, .content { background:#f4f8f7 !important; }
+    .chat-mock-card, .chat-sidebar-panel, .chat-main-panel, .chat-conversation { background:#fff !important; }
     .chat-conversation, .bubble-row, .bubble-row.me{background:transparent !important;}
     .bubble{background:#fff !important;}
-    .bubble.me{background:rgba(34,197,94,.18) !important;border-color:rgba(34,197,94,.35) !important;color:#111827 !important;}
-    .attach-label{font-size:20px;color:#64748b;cursor:pointer;margin:0;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border:1px solid #dce2ec;border-radius:9px;background:#fff;}
-    .attach-label:hover{background:#f8fafc;color:#1717c9;}
+    .bubble.me{background:#d9ece9 !important;border-color:#a9d2cc !important;color:#1f2a2e !important;}
+    .attach-label{font-size:20px;color:#5d6d70;cursor:pointer;margin:0;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border:1px solid #dfe9e7;border-radius:9px;background:#fff;}
+    .attach-label:hover{background:#f4f8f7;color:#0f766e;}
     .chat-input-wrap .form-control{font-size:16px !important;line-height:1.3 !important;}
     .chat-input-wrap .form-control::placeholder{font-size:16px !important;}
     .chat-input-wrap .send-btn{width:46px;height:46px;flex:0 0 46px;font-size:20px;}
@@ -24,20 +24,20 @@
         min-height:0 !important;
         overflow-y:auto !important;
         scrollbar-width:thin;
-        scrollbar-color:#cbd5e1 transparent;
+        scrollbar-color:#bccbc8 transparent;
     }
     .chat-sidebar-panel::-webkit-scrollbar{width:7px}
-    .chat-sidebar-panel::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+    .chat-sidebar-panel::-webkit-scrollbar-thumb{background:#bccbc8;border-radius:999px}
     .chat-sidebar-panel::-webkit-scrollbar-track{background:transparent}
-    .chat-sidebar-date{width:fit-content;margin:10px 4px 8px;padding:5px 10px;border-radius:999px;background:#f1f5f9;color:#64748b;font-size:13px;font-weight:700;line-height:1.2}
+    .chat-sidebar-date{width:fit-content;margin:10px 4px 8px;padding:5px 10px;border-radius:999px;background:#eaf1f0;color:#5d6d70;font-size:13px;font-weight:700;line-height:1.2}
     .chat-search-wrap{position:relative;margin:10px 12px 12px}
-    .chat-search-wrap .bi-search{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:15px;pointer-events:none}
-    .chat-room-search{width:100%;height:42px;padding:9px 38px 9px 38px;border:1px solid #dce2ec;border-radius:10px;background:#fff;color:#111827;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
-    .chat-room-search:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
-    .chat-room-search::placeholder{color:#94a3b8}
-    .chat-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#64748b;display:none;align-items:center;justify-content:center}
-    .chat-search-clear:hover{background:#f1f5f9;color:#111827}
-    .chat-search-empty{display:none;padding:24px 14px;text-align:center;color:#64748b;font-size:14px}
+    .chat-search-wrap .bi-search{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8a9b9b;font-size:15px;pointer-events:none}
+    .chat-room-search{width:100%;height:42px;padding:9px 38px 9px 38px;border:1px solid #dfe9e7;border-radius:10px;background:#fff;color:#1f2a2e;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .chat-room-search:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+    .chat-room-search::placeholder{color:#8a9b9b}
+    .chat-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#5d6d70;display:none;align-items:center;justify-content:center}
+    .chat-search-clear:hover{background:#eaf1f0;color:#1f2a2e}
+    .chat-search-empty{display:none;padding:24px 14px;text-align:center;color:#5d6d70;font-size:14px}
     .chat-main-panel{min-height:0 !important;overflow:hidden !important}
     .chat-conversation{min-height:0 !important;overflow-y:auto !important}
 
@@ -74,7 +74,7 @@
         font-size:18px !important;
         font-weight:700 !important;
         line-height:1.15 !important;
-        color:#111827 !important;
+        color:#1f2a2e !important;
         max-width:210px !important;
         white-space:nowrap !important;
         overflow:hidden !important;
@@ -82,12 +82,12 @@
     }
     .chat-student-info .student-meta{
         font-size:14px !important;
-        color:#64748b !important;
+        color:#5d6d70 !important;
         line-height:1.2 !important;
         white-space:nowrap !important;
     }
     .chat-student-info .student-meta .dot{
-        color:#16a34a !important;
+        color:#0f766e !important;
         font-size:17px !important;
         margin-right:4px !important;
     }
@@ -117,7 +117,7 @@
 
     @media(max-width:1100px){
         .chat-mock-grid{height:auto !important;max-height:none !important}
-        .chat-sidebar-panel{max-height:520px !important;border-right:0 !important;border-bottom:1px solid #edf1f7}
+        .chat-sidebar-panel{max-height:520px !important;border-right:0 !important;border-bottom:1px solid #dfe9e7}
         .chat-main-panel{min-height:620px !important}
     }
 
@@ -228,10 +228,17 @@
                 </div>
 
                 <div class="chat-conversation">
-                    <div class="day-divider">Hari ini</div>
-
+                    @php($tanggalPesanTerakhir = null)
                     @forelse($messages as $m)
-                        @php($mine = $m->pengirim === 'Guru')
+                        <?php
+                            $mine = $m->pengirim === 'Guru';
+                            $waktuPesan = \Carbon\Carbon::parse($m->dikirim_pada);
+                            $gantiHari = $tanggalPesanTerakhir !== $waktuPesan->toDateString();
+                            $tanggalPesanTerakhir = $waktuPesan->toDateString();
+                        ?>
+                        @if($gantiHari)
+                            <div class="day-divider">{{ $waktuPesan->isToday() ? 'Hari ini' : ($waktuPesan->isYesterday() ? 'Kemarin' : $waktuPesan->translatedFormat('l, d F Y')) }}</div>
+                        @endif
                         <div class="bubble-row {{ $mine ? 'me' : '' }}">
                             @if(!$mine)
                                 @php($msgInitials = collect(explode(' ', trim((!empty($activeRoom->is_anonim) ? 'Anonim' : $activeRoom->nama_siswa))))->filter()->map(fn($x) => mb_substr($x,0,1))->take(2)->implode(''))

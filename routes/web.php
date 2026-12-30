@@ -337,9 +337,14 @@ Route::middleware('session.auth')->group(function () {
             return view('dashboard', compact('role', 'stats', 'booking', 'bookingTerbaru', 'kategoriStats', 'kategoriMax', 'chatStatus', 'siswaDistribution', 'totalSiswaTerklasifikasi'));
         }
 
+        $terakhirIsiKuesioner = DB::table('hasil_kuesioner')->where('id_siswa', auth_id())->max('created_at');
         $stats = [
             'booking' => DB::table('booking_jadwal')->where('id_siswa', auth_id())->whereIn('id_status_booking', ['ST002', 'ST003'])->count(),
-            'kuesioner' => DB::table('hasil_kuesioner')->where('id_siswa', auth_id())->count(),
+            // Aturannya sama dengan notifikasi "Kuesioner Baru" di layouts/app.blade.php.
+            'kuesioner_baru' => DB::table('data_kuesioner')
+                ->where('aktif', true)
+                ->when($terakhirIsiKuesioner, fn ($q) => $q->where('created_at', '>', $terakhirIsiKuesioner))
+                ->count(),
             'chat' => DB::table('obrolan')->where('id_siswa', auth_id())->count(),
             'chat_aktif' => DB::table('obrolan')->where('id_siswa', auth_id())->where('status_room', 'Aktif')->count(),
         ];
@@ -400,7 +405,7 @@ Route::middleware('session.auth')->group(function () {
                 $d = $r->validate([
                     'id_guru' => 'nullable|string|max:20|unique:guru_bk,id_guru',
                     'nama_guru' => 'required|string|max:100',
-                    'email' => 'required|email|unique:guru_bk,email',
+                    'email' => 'required|email|max:50|unique:guru_bk,email',
                     'no_hp' => 'required|string|max:15',
                     'password' => 'required|min:6|confirmed',
                     'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -443,7 +448,7 @@ Route::middleware('session.auth')->group(function () {
                 'nama_siswa' => 'required|string|max:100|unique:siswa,nama_siswa',
                 'kelas' => 'required',
                 'jenis_kelamin' => 'required',
-                'tempat_lahir' => 'nullable',
+                'tempat_lahir' => 'nullable|string|max:50',
                 'tanggal_lahir' => 'nullable|date',
                 'password' => 'required|min:6|confirmed',
                 'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -503,7 +508,7 @@ Route::middleware('session.auth')->group(function () {
 
                 $d = $r->validate([
                     'nama_guru' => 'required|string|max:100',
-                    'email' => 'required|email|unique:guru_bk,email,'.$id.',id_guru',
+                    'email' => 'required|email|max:50|unique:guru_bk,email,'.$id.',id_guru',
                     'no_hp' => 'required|string|max:15',
                     'password' => 'nullable|min:6',
                     'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -557,7 +562,7 @@ Route::middleware('session.auth')->group(function () {
                 'nama_siswa' => 'required|string|max:100|unique:siswa,nama_siswa,'.$id.',id_siswa',
                 'kelas' => 'required',
                 'jenis_kelamin' => 'required',
-                'tempat_lahir' => 'nullable',
+                'tempat_lahir' => 'nullable|string|max:50',
                 'tanggal_lahir' => 'nullable|date',
                 'password' => 'nullable|min:6',
                 'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -990,7 +995,7 @@ Route::middleware('session.auth')->group(function () {
                 'id_siswa' => 'required|exists:siswa,id_siswa',
                 'tanggal_konseling' => 'required|date',
                 'waktu_konseling' => 'required|date_format:H:i',
-                'id_kategori' => 'required',
+                'id_kategori' => 'required|exists:kategori_kasus,id_kategori',
                 'topik_konseling' => 'required|string|max:100',
                 'pembahasan_konseling' => 'required|string',
                 'rencana_tindak_lanjut' => 'required|string',
@@ -1019,9 +1024,9 @@ Route::middleware('session.auth')->group(function () {
                     ->select('booking_jadwal.id_siswa', 'booking_jadwal.tgl_rencana_pertemuan', 'kategori_kasus.id_kategori')
                     ->first();
 
-                if (! $sumber || ! $sumber->id_kategori) {
+                if (! $sumber) {
                     throw \Illuminate\Validation\ValidationException::withMessages([
-                        'id_siswa' => 'Data booking tidak valid, belum disetujui, atau kategori booking belum tersedia.',
+                        'id_siswa' => 'Data booking tidak valid, belum disetujui, atau sudah pernah dibuatkan laporan.',
                     ]);
                 }
 
@@ -1030,7 +1035,8 @@ Route::middleware('session.auth')->group(function () {
                 }
 
                 $d['id_siswa'] = $sumber->id_siswa;
-                $d['id_kategori'] = $sumber->id_kategori;
+                // Kategori booking bisa saja sudah dihapus; pakai pilihan Guru BK.
+                $d['id_kategori'] = $sumber->id_kategori ?: $d['id_kategori'];
                 $d['id_obrolan'] = null;
             } elseif (! empty($d['id_obrolan'])) {
                 $sumber = DB::table('obrolan')
@@ -1142,7 +1148,7 @@ Route::middleware('session.auth')->group(function () {
                 'id_siswa' => 'required',
                 'tanggal_konseling' => 'required|date',
                 'waktu_konseling' => 'required|date_format:H:i',
-                'id_kategori' => 'required',
+                'id_kategori' => 'required|exists:kategori_kasus,id_kategori',
                 'topik_konseling' => 'required|string|max:100',
                 'pembahasan_konseling' => 'required|string',
                 'rencana_tindak_lanjut' => 'required|string',
@@ -1500,13 +1506,7 @@ Route::middleware('session.auth')->group(function () {
             $fontBoldNo = $objectNo++;
 
             $pageObjectNos = [];
-            $contentObjectNos = [];
             $embeddedAttachments = [];
-
-            foreach ($pages as $unused) {
-                $pageObjectNos[] = $objectNo++;
-                $contentObjectNos[] = $objectNo++;
-            }
 
             $objects[$fontNo] = "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>";
             $objects[$fontBoldNo] = "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>";
@@ -1598,47 +1598,65 @@ Route::middleware('session.auth')->group(function () {
                 $w = 531;
                 $noW = 26;
                 $labelW = 145;
-                $tableBottom = $yTop;
-                $prepared = [];
-                foreach ($rows as $rowIndex => $row) {
-                    $valueLines = $rowIndex === 11 && $attachmentImage ? [] : $wrap($row[2], 72);
-                    $rowHeight = max(28, 14 + (count($valueLines) * 10));
-                    if ($rowIndex === 11 && $attachmentImage) {
-                        $rowHeight = max($rowHeight, $attachmentImage['drawHeight'] + 14);
-                    }
-                    $prepared[] = [$row, $valueLines, $rowHeight];
-                    $tableBottom -= $rowHeight;
+                $batasBawah = 45;
+                $contents = [];
+                $cursorY = $pageTop = $yTop;
+                $tutupTabel = function () use (&$content, &$cursorY, &$pageTop, $line, $rect, $x, $w, $noW, $labelW) {
+                    if ($cursorY >= $pageTop) return;
+                    $rect($content, $x, $cursorY, $w, $pageTop - $cursorY);
+                    $line($content, $x + $noW, $pageTop, $x + $noW, $cursorY);
+                    $line($content, $x + $noW + $labelW, $pageTop, $x + $noW + $labelW, $cursorY);
+                };
+                $halamanBaru = function () use (&$content, &$contents, &$cursorY, &$pageTop, $tutupTabel) {
+                    $tutupTabel();
+                    $contents[] = $content;
+                    $content = "0.65 w\n";
+                    $cursorY = $pageTop = 800;
+                };
+
+                foreach ($rows as $idxRow => $row) {
+                    $gambar = $idxRow === 11 ? $attachmentImage : null;
+                    $sisaBaris = $gambar ? [] : $wrap($row[2], 72);
+                    $awalBaris = true;
+
+                    do {
+                        $tinggi = max(28, 14 + (count($sisaBaris) * 10), $gambar ? $gambar['drawHeight'] + 14 : 0);
+                        $ruang = $cursorY - $batasBawah;
+                        $muat = count($sisaBaris);
+                        if ($tinggi > $ruang) {
+                            $muat = (int) floor(($ruang - 14) / 10);
+                            // Teks panjang dipotong antarhalaman; baris pendek/gambar pindah utuh.
+                            if ($gambar || $muat < 3) {
+                                $halamanBaru();
+                                continue;
+                            }
+                            $tinggi = 14 + ($muat * 10);
+                        }
+
+                        $rowTop = $cursorY;
+                        $cursorY -= $tinggi;
+                        if ($rowTop < $pageTop) {
+                            $line($content, $x, $rowTop, $x + $w, $rowTop);
+                        }
+                        if ($awalBaris) {
+                            $textLine($content, $x + 8, $rowTop - 12, $row[0], 8);
+                            $textLine($content, $x + $noW + 7, $rowTop - 12, $row[1], 8);
+                            $awalBaris = false;
+                        }
+                        foreach (array_splice($sisaBaris, 0, $muat) as $nomorBaris => $lineTxt) {
+                            $textLine($content, $x + $noW + $labelW + 7, $rowTop - 12 - ($nomorBaris * 10), $lineTxt, 8);
+                        }
+                        if ($gambar) {
+                            $content .= "q {$gambar['drawWidth']} 0 0 {$gambar['drawHeight']} ".($x + $noW + $labelW + 7).' '.($cursorY + 7)." cm /{$gambar['imageName']} Do Q\n";
+                        }
+                    } while ($awalBaris || $sisaBaris);
                 }
 
-                $rect($content, $x, $tableBottom, $w, $yTop - $tableBottom);
-                $line($content, $x + $noW, $yTop, $x + $noW, $tableBottom);
-                $line($content, $x + $noW + $labelW, $yTop, $x + $noW + $labelW, $tableBottom);
-
-                $cursorY = $yTop;
-                foreach ($prepared as $idxRow => [$row, $valueLines, $rowHeight]) {
-                    $rowTop = $cursorY;
-                    $rowBottom = $cursorY - $rowHeight;
-                    if ($idxRow > 0) {
-                        $line($content, $x, $rowTop, $x + $w, $rowTop);
-                    }
-
-                    $textLine($content, $x + 8, $rowTop - 12, $row[0], 8);
-                    $textLine($content, $x + $noW + 7, $rowTop - 12, $row[1], 8);
-
-                    $valueY = $rowTop - 12;
-                    foreach ($valueLines as $lineTxt) {
-                        $textLine($content, $x + $noW + $labelW + 7, $valueY, substr($lineTxt, 0, 100), 8);
-                        $valueY -= 10;
-                    }
-                    if ($idxRow === 11 && $attachmentImage) {
-                        $imageX = $x + $noW + $labelW + 7;
-                        $imageY = $rowBottom + 7;
-                        $imageWidth = $attachmentImage['drawWidth'];
-                        $imageHeight = $attachmentImage['drawHeight'];
-                        $imageName = $attachmentImage['imageName'];
-                        $content .= "q {$imageWidth} 0 0 {$imageHeight} {$imageX} {$imageY} cm /{$imageName} Do Q\n";
-                    }
-                    $cursorY = $rowBottom;
+                // Tanda tangan butuh ruang sampai y=165.
+                if ($cursorY < 165) {
+                    $halamanBaru();
+                } else {
+                    $tutupTabel();
                 }
 
                 $footerY = 150;
@@ -1656,14 +1674,17 @@ Route::middleware('session.auth')->group(function () {
                 $line($content, 405, $footerY-82, 563, $footerY-82);
                 $textLine($content, 405, $footerY-94, 'NIP.', 8);
 
-                $contentNo = $contentObjectNos[$idx];
-                $pageNo = $pageObjectNos[$idx];
-
-                $objects[$contentNo] = "<< /Length ".strlen($content)." >>\nstream\n{$content}\nendstream";
+                $contents[] = $content;
                 $xObjectResource = $attachmentImage
                     ? " /XObject << /{$attachmentImage['imageName']} {$attachmentImage['imageNo']} 0 R >>"
                     : '';
-                $objects[$pageNo] = "<< /Type /Page /Parent {$pagesNo} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 {$fontNo} 0 R /F2 {$fontBoldNo} 0 R >>{$xObjectResource} >> /Contents {$contentNo} 0 R >>";
+                foreach ($contents as $isiHalaman) {
+                    $pageNo = $objectNo++;
+                    $contentNo = $objectNo++;
+                    $pageObjectNos[] = $pageNo;
+                    $objects[$contentNo] = "<< /Length ".strlen($isiHalaman)." >>\nstream\n{$isiHalaman}\nendstream";
+                    $objects[$pageNo] = "<< /Type /Page /Parent {$pagesNo} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 {$fontNo} 0 R /F2 {$fontBoldNo} 0 R >>{$xObjectResource} >> /Contents {$contentNo} 0 R >>";
+                }
             }
 
             $kids = implode(' ', array_map(fn($n) => "{$n} 0 R", $pageObjectNos));
@@ -1764,10 +1785,11 @@ Route::middleware('session.auth')->group(function () {
                 'deskripsi' => trim((string) $r->deskripsi),
             ]);
             $d = $r->validate([
-                'nama_kategori' => 'required|string|max:50',
+                'nama_kategori' => 'required|string|max:30', // batas kolom booking_jadwal.jenis_konseling
                 'deskripsi' => 'required|string',
             ], [
                 'nama_kategori.required' => 'Data harus di isi',
+                'nama_kategori.max' => 'Nama kategori maksimal 30 karakter.',
                 'deskripsi.required' => 'Deskripsi harus di isi',
             ]);
 
@@ -1802,10 +1824,11 @@ Route::middleware('session.auth')->group(function () {
                 'deskripsi' => trim((string) $r->deskripsi),
             ]);
             $d = $r->validate([
-                'nama_kategori' => 'required|string|max:50',
+                'nama_kategori' => 'required|string|max:30', // batas kolom booking_jadwal.jenis_konseling
                 'deskripsi' => 'required|string',
             ], [
                 'nama_kategori.required' => 'Data harus di isi',
+                'nama_kategori.max' => 'Nama kategori maksimal 30 karakter.',
                 'deskripsi.required' => 'Deskripsi harus di isi',
             ]);
 
@@ -1821,10 +1844,18 @@ Route::middleware('session.auth')->group(function () {
             }
 
             try {
-                DB::table('kategori_kasus')->where('id_kategori', $id)->update([
-                    'nama_kategori' => $d['nama_kategori'],
-                    'deskripsi' => $d['deskripsi'] ?? null,
-                ]);
+                DB::transaction(function () use ($d, $id) {
+                    $namaLama = DB::table('kategori_kasus')->where('id_kategori', $id)->value('nama_kategori');
+                    DB::table('kategori_kasus')->where('id_kategori', $id)->update([
+                        'nama_kategori' => $d['nama_kategori'],
+                        'deskripsi' => $d['deskripsi'] ?? null,
+                    ]);
+                    // Booking dan kuesioner menyimpan nama kategori, jadi ikut diganti.
+                    if ($namaLama !== null && $namaLama !== $d['nama_kategori']) {
+                        DB::table('booking_jadwal')->where('jenis_konseling', $namaLama)->update(['jenis_konseling' => $d['nama_kategori']]);
+                        DB::table('data_kuesioner')->where('kategori', $namaLama)->update(['kategori' => $d['nama_kategori']]);
+                    }
+                });
             } catch (\Throwable $e) {
                 return back()
                     ->withInput()
@@ -1895,8 +1926,8 @@ Route::middleware('session.auth')->group(function () {
 
         Route::post('/ajukan-booking-jadwal', function (Request $r) {
             $d = $r->validate([
-                'id_guru' => 'required',
-                'tanggal' => 'required|date',
+                'id_guru' => 'required|exists:guru_bk,id_guru',
+                'tanggal' => 'required|date_format:Y-m-d',
                 'jam' => 'required',
                 'jenis_konseling' => 'required|exists:kategori_kasus,nama_kategori',
                 'topik_konseling' => 'required|string|max:150',
@@ -1909,6 +1940,10 @@ Route::middleware('session.auth')->group(function () {
                 ->where('id_siswa', auth_id())
                 ->exists()) {
                 return back()->withInput()->with('error', 'Hasil kuesioner yang dipilih tidak valid.');
+            }
+
+            if (! empty($d['id_hasil_kuesioner']) && DB::table('booking_jadwal')->where('id_hasil_kuesioner', $d['id_hasil_kuesioner'])->exists()) {
+                return back()->withInput()->with('error', 'Hasil kuesioner tersebut sudah dipakai pada booking lain.');
             }
 
             $tanggalDipilih = \Carbon\Carbon::parse($d['tanggal']);
@@ -1930,28 +1965,39 @@ Route::middleware('session.auth')->group(function () {
             }
 
             $dt = $waktuBooking->format('Y-m-d H:i:s');
-            $jumlahBookingSlot = DB::table('booking_jadwal')
-                ->where('id_guru', $d['id_guru'])
-                ->where('tgl_rencana_pertemuan', $dt)
-                ->whereIn('id_status_booking', ['ST002', 'ST003'])
-                ->count();
+            $tersimpan = DB::transaction(function () use ($d, $dt) {
+                // Kunci data guru agar dua siswa tidak mendapat slot yang sama bersamaan.
+                DB::table('guru_bk')->where('id_guru', $d['id_guru'])->lockForUpdate()->first();
 
-            if ($jumlahBookingSlot >= 1) {
+                $jumlahBookingSlot = DB::table('booking_jadwal')
+                    ->where('id_guru', $d['id_guru'])
+                    ->where('tgl_rencana_pertemuan', $dt)
+                    ->whereIn('id_status_booking', ['ST002', 'ST003'])
+                    ->count();
+
+                if ($jumlahBookingSlot >= 1) {
+                    return false;
+                }
+
+                DB::table('booking_jadwal')->insert([
+                    'id_booking' => make_id('BK', 'booking_jadwal', 'id_booking'),
+                    'id_hasil_kuesioner' => $d['id_hasil_kuesioner'] ?? null,
+                    'id_siswa' => auth_id(),
+                    'id_guru' => $d['id_guru'],
+                    'tgl_rencana_pertemuan' => $dt,
+                    'jenis_konseling' => $d['jenis_konseling'],
+                    'topik_konseling' => $d['topik_konseling'],
+                    'alasan_pengajuan' => $d['alasan_pengajuan'],
+                    'id_status_booking' => 'ST002',
+                    'created_at' => now(),
+                ]);
+
+                return true;
+            });
+
+            if (! $tersimpan) {
                 return back()->withInput()->with('error', 'Slot waktu tersebut sudah dipilih siswa lain. Silakan pilih hari atau jam lain.');
             }
-
-            DB::table('booking_jadwal')->insert([
-                'id_booking' => make_id('BK', 'booking_jadwal', 'id_booking'),
-                'id_hasil_kuesioner' => $d['id_hasil_kuesioner'] ?? null,
-                'id_siswa' => auth_id(),
-                'id_guru' => $d['id_guru'],
-                'tgl_rencana_pertemuan' => $dt,
-                'jenis_konseling' => $d['jenis_konseling'],
-                'topik_konseling' => $d['topik_konseling'],
-                'alasan_pengajuan' => $d['alasan_pengajuan'],
-                'id_status_booking' => 'ST002',
-                'created_at' => now(),
-            ]);
 
             return redirect()->route('siswa.booking.index')->with('success', 'Pengajuan booking berhasil dikirim dengan status Menunggu Konfirmasi.');
         })->name('siswa.booking.store');
@@ -2011,6 +2057,9 @@ Route::middleware('session.auth')->group(function () {
             $answers = $r->input('answers', []);
             $questions = DB::table('data_kuesioner')->where('aktif', true)->orderBy('id_kuesioner')->get();
             $questionIds = $questions->pluck('id_kuesioner')->all();
+            if (! $questionIds) {
+                return back()->with('error', 'Belum ada pertanyaan kuesioner yang aktif.');
+            }
             if (count($answers) !== count($questionIds) || array_diff($questionIds, array_keys($answers))) {
                 return back()->withInput()->with('error', 'Semua pertanyaan wajib diisi.');
             }
@@ -2105,7 +2154,7 @@ Route::middleware('session.auth')->group(function () {
             }
 
             $d = $r->validate([
-                'id_guru' => 'required',
+                'id_guru' => 'required|exists:guru_bk,id_guru',
                 'opsi_chat' => 'required|in:0,1',
                 'opsi_anonim' => 'required|in:0,1',
                 'isi_pesan' => 'nullable|string|required_without:lampiran',

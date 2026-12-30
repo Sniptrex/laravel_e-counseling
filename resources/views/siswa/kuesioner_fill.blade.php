@@ -1,14 +1,14 @@
 @extends('layouts.app')
 @section('content')
 <style>
-    .kues-panel{background:#fff;border:1px solid #efefef;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-    .kues-note{background:#eff6ff;border:1px solid #dbeafe;border-radius:14px;padding:18px;font-size:16px;color:#475467}
-    .question-item{border:1px solid #edf1f7;border-radius:16px;padding:18px;margin-bottom:16px;background:#fff}
+    .kues-panel{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(19,78,74,.04)}
+    .kues-note{background:#e8f3f1;border:1px solid #d9ece9;border-radius:14px;padding:18px;font-size:16px;color:#3d4c50}
+    .question-item{border:1px solid #dfe9e7;border-radius:16px;padding:18px;margin-bottom:16px;background:#fff}
     .question-title{font-weight:700;font-size:18px;margin-bottom:12px}
     .answer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-    .answer-box{border:1px solid #dbe2f0;border-radius:12px;padding:10px;text-align:center;font-size:14px}
+    .answer-box{border:1px solid #dfe9e7;border-radius:12px;padding:10px;text-align:center;font-size:14px}
     .answer-box input{margin-bottom:6px}
-    .history-score{padding:6px 14px;border-radius:999px;background:#dbeafe;color:#3156d3;font-weight:700;font-size:14px}
+    .history-score{padding:6px 14px;border-radius:999px;background:#d9ece9;color:#0f766e;font-weight:700;font-size:14px}
     .kues-history-panel{width:100%}
     .kues-history-panel .table th,.kues-history-panel .table td{vertical-align:middle}
     .kues-history-panel .table th:nth-child(2),.kues-history-panel .table td:nth-child(2){text-align:center}
@@ -52,7 +52,7 @@
                     <textarea name="catatan_tambahan" class="form-control" rows="4" placeholder="Tuliskan catatan tambahan jika diperlukan..."></textarea>
                 </div>
                 <div class="d-flex gap-3">
-                    <button class="btn btn-primary px-5" style="background:#3156d3;border-color:#3156d3;border-radius:10px">Kirim</button>
+                    <button class="btn btn-primary px-5" style="background:#0f766e;border-color:#0f766e;border-radius:10px">Kirim</button>
                     <button type="reset" class="btn btn-outline-secondary px-5" style="border-radius:10px">Batal</button>
                 </div>
             </form>
@@ -61,7 +61,7 @@
     <div class="col-xl-4">
         <div class="kues-panel mb-4 text-center">
             <div class="text-muted">Pertanyaan Aktif</div>
-            <div style="font-size:52px;font-weight:700;color:#3156d3;line-height:1.1">{{ $questions->count() }}</div>
+            <div style="font-size:52px;font-weight:700;color:#0f766e;line-height:1.1">{{ $questions->count() }}</div>
             <div class="text-muted mt-2">Siapkan waktu sejenak untuk menjawab semuanya.</div>
         </div>
         <div class="kues-panel">

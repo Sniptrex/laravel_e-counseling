@@ -1,16 +1,16 @@
 @extends('layouts.app')
 @section('content')
 <style>
-    .history-panel{background:#fff;border:1px solid #efefef;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-    .history-search{background:#f8fafc;border:1px solid #e7ebf3;border-radius:12px;padding:11px 14px;font-size:16px;width:100%}
-    .history-filter{background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:11px 16px;font-size:16px;height:48px;min-width:220px;color:#667085}
+    .history-panel{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(19,78,74,.04)}
+    .history-search{background:#f4f8f7;border:1px solid #dfe9e7;border-radius:12px;padding:11px 14px;font-size:16px;width:100%}
+    .history-filter{background:#fff;border:1px solid #dfe9e7;border-radius:12px;padding:11px 16px;font-size:16px;height:48px;min-width:220px;color:#5d6d70}
     .history-filter-search{display:grid;grid-template-columns:minmax(180px,220px) minmax(0,300px);gap:12px;align-items:center;justify-content:end;margin-left:auto;max-width:100%}
     .history-filter-search .history-filter{order:1}
     .history-filter-search .history-search{order:2;min-width:0;max-width:100%}
     .history-table{width:100%;border-collapse:separate;border-spacing:0}
-    .history-table th{background:#2342cc;color:#fff;padding:13px 14px;font-size:16px}
+    .history-table th{background:#0f766e;color:#fff;padding:13px 14px;font-size:16px}
     .history-table th:first-child{border-top-left-radius:10px}.history-table th:last-child{border-top-right-radius:10px}
-    .history-table td{padding:14px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+    .history-table td{padding:14px;border-bottom:1px solid #eaf1f0;vertical-align:middle}
     .history-table th:nth-child(5),
     .history-table td:nth-child(5){text-align:center}
     .history-status{
@@ -28,25 +28,25 @@
         text-align:center;
         white-space:nowrap;
     }
-    .history-status.pending{background:#fff0bd;color:#ad7e00}.history-status.approved{background:#dbeafe;color:#3156d3}.history-status.done{background:#dcfce7;color:#15803d}.history-status.rejected{background:#fee2e2;color:#dc2626}
-    .history-card-mini{border:1px solid #edf1f7;border-radius:14px;padding:16px;background:#fff;height:100%}
-    .history-detail-btn{border:1px solid #d6dce8;border-radius:10px;padding:6px 12px;text-decoration:none;color:#334155;font-weight:600;display:inline-block;background:#fff;font-size:14px;line-height:1.2;min-width:84px;text-align:center}
-    .history-detail-btn:hover,.history-detail-btn.active{background:#eef4ff;color:#3156d3;border-color:#bcd0ff}
+    .history-status.pending{background:#fde6da;color:#9a4a1f}.history-status.approved{background:#d9ece9;color:#0f766e}.history-status.done{background:#134e4a;color:#fff}.history-status.rejected{background:#fee2e2;color:#dc2626}
+    .history-card-mini{border:1px solid #dfe9e7;border-radius:14px;padding:16px;background:#fff;height:100%}
+    .history-detail-btn{border:1px solid #dfe9e7;border-radius:10px;padding:6px 12px;text-decoration:none;color:#3d4c50;font-weight:600;display:inline-block;background:#fff;font-size:14px;line-height:1.2;min-width:84px;text-align:center}
+    .history-detail-btn:hover,.history-detail-btn.active{background:#e8f3f1;color:#0f766e;border-color:#a9d2cc}
     .history-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,.85fr);gap:20px;align-items:start}
     .history-layout.no-detail{grid-template-columns:1fr}
-    .booking-detail-card{background:#fff;border:1px solid #efefef;border-radius:18px;padding:28px 28px 18px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+    .booking-detail-card{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:28px 28px 18px;box-shadow:0 2px 8px rgba(19,78,74,.04)}
     .booking-detail-title{font-size:24px;font-weight:700;line-height:1.2}
     .detail-title-row{display:flex;align-items:center;gap:10px;margin-bottom:2px}
-    .detail-close-icon{width:34px;height:34px;border-radius:10px;border:1px solid #dbe3ee;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#334155;text-decoration:none;font-size:20px}
-    .detail-close-icon:hover{background:#f8fafc;color:#3156d3}
-    .booking-detail-sub{font-size:16px;color:#667085;margin-top:6px;margin-bottom:18px}
-    .booking-hero{display:flex;align-items:center;gap:16px;border:1px solid #dbe3ee;border-radius:16px;padding:16px 18px;background:#fbfcfe;margin-bottom:14px}
-    .booking-hero-badge{width:56px;height:56px;border-radius:50%;background:#c9f3dd;color:#15915d;display:flex;align-items:center;justify-content:center;font-weight:700}
-    .booking-hero-main{font-size:16px;color:#667085}
-    .booking-hero-main strong{display:block;font-size:22px;color:#1f2937;line-height:1.2}
-    .detail-label{font-size:15px;color:#667085;font-weight:700;margin-bottom:6px}
-    .detail-box{border:1px solid #dbe3ee;border-radius:12px;padding:12px 16px;font-size:15px;color:#344054;background:#fff;min-height:48px;display:flex;align-items:center}
-    .status-chip{display:inline-flex;align-items:center;justify-content:center;padding:6px 16px;border-radius:999px;background:#dbeafe;color:#3156d3;font-weight:700;min-width:108px;font-size:14px}
+    .detail-close-icon{width:34px;height:34px;border-radius:10px;border:1px solid #dfe9e7;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#3d4c50;text-decoration:none;font-size:20px}
+    .detail-close-icon:hover{background:#f4f8f7;color:#0f766e}
+    .booking-detail-sub{font-size:16px;color:#5d6d70;margin-top:6px;margin-bottom:18px}
+    .booking-hero{display:flex;align-items:center;gap:16px;border:1px solid #dfe9e7;border-radius:16px;padding:16px 18px;background:#f4f8f7;margin-bottom:14px}
+    .booking-hero-badge{width:56px;height:56px;border-radius:50%;background:#d9ece9;color:#0f766e;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .booking-hero-main{font-size:16px;color:#5d6d70}
+    .booking-hero-main strong{display:block;font-size:22px;color:#1f2a2e;line-height:1.2}
+    .detail-label{font-size:15px;color:#5d6d70;font-weight:700;margin-bottom:6px}
+    .detail-box{border:1px solid #dfe9e7;border-radius:12px;padding:12px 16px;font-size:15px;color:#3d4c50;background:#fff;min-height:48px;display:flex;align-items:center}
+    .status-chip{display:inline-flex;align-items:center;justify-content:center;padding:6px 16px;border-radius:999px;background:#d9ece9;color:#0f766e;font-weight:700;min-width:108px;font-size:14px}
     @media(max-width:1100px){.history-layout{grid-template-columns:1fr}.history-filter-search{grid-template-columns:1fr;width:100%;margin-left:0}.history-filter,.history-search{width:100%;max-width:100%}}
 </style>
 <div class="mb-4">

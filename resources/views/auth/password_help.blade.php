@@ -3,22 +3,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+    <meta name="theme-color" content="#134e4a">
     <title>Lupa Password</title>
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link href="/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root{
-            --blue:#0f4aa8;
-            --blue-dark:#0b2f72;
-            --line:#e5e7eb;
+            --blue:#0f766e;
+            --blue-dark:#134e4a;
+            --line:#dfe9e7;
         }
         *{box-sizing:border-box}
         body{
             margin:0;
             min-height:100vh;
             font-family:"Times New Roman",Times,serif;
-            background:#f4f7fb;
-            color:#111827;
+            background:#f4f8f7;
+            color:#1f2a2e;
         }
         .page{
             min-height:100vh;
@@ -27,7 +28,7 @@
         }
         .left-side{
             position:relative;
-            background:linear-gradient(135deg,var(--blue-dark),var(--blue));
+            background:var(--blue-dark);
             color:#fff;
             display:flex;
             align-items:center;
@@ -51,7 +52,7 @@
             width:300px;
             height:300px;
             border-radius:50%;
-            background:rgba(24,185,0,.22);
+            background:rgba(245,158,114,.28);
             bottom:-90px;
             right:-70px;
         }
@@ -87,7 +88,7 @@
         }
         .brand-sub{
             font-size:22px;
-            color:#edf4ff;
+            color:#e8f3f1;
         }
         .right-side{
             background:#fff;
@@ -101,13 +102,13 @@
             border:1px solid var(--line);
             border-radius:14px;
             padding:38px;
-            box-shadow:0 18px 55px rgba(15,23,42,.10);
+            box-shadow:0 18px 55px rgba(19,78,74,.10);
         }
         .icon-box{
             width:66px;
             height:66px;
             border-radius:16px;
-            background:#0f4aa8;
+            background:#0f766e;
             color:#fff;
             display:flex;
             align-items:center;
@@ -122,35 +123,35 @@
         }
         .desc{
             font-size:21px;
-            color:#4b5563;
+            color:#5d6d70;
             line-height:1.45;
             margin-bottom:26px;
         }
         .detail{
-            border:1px solid #e5e7eb;
+            border:1px solid #dfe9e7;
             border-radius:10px;
             padding:18px 20px;
             margin-bottom:14px;
             font-size:20px;
         }
         .detail b{
-            color:#111827;
+            color:#1f2a2e;
         }
         .btn-back{
             display:inline-flex;
             align-items:center;
             gap:8px;
-            background:#0f4aa8;
+            background:#0f766e;
             color:#fff;
             text-decoration:none;
-            border-radius:8px;
+            border-radius:12px;
             padding:12px 24px;
             font-size:19px;
             font-weight:bold;
             margin-top:12px;
         }
         .btn-back:hover{
-            background:#0b2f72;
+            background:#134e4a;
             color:#fff;
         }
         @media(max-width:900px){

@@ -1,19 +1,19 @@
 @extends('layouts.app')
 @section('content')
 <style>
-    .booking-panel{background:#fff;border:1px solid #efefef;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.04);height:auto}
-    .booking-subtitle{font-size:16px;color:#667085;margin-bottom:20px}
-    .calendar-card{border:1px solid #e9edf5;border-radius:14px;padding:18px;overflow:hidden}
-    .calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#475467;font-weight:700}
-    .calendar-arrow{width:38px;height:38px;border:0;background:#fff;color:#334155;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;border-radius:10px}
-    .calendar-arrow:hover{background:#f8fafc;color:#3156d3}
+    .booking-panel{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(19,78,74,.04);height:auto}
+    .booking-subtitle{font-size:16px;color:#5d6d70;margin-bottom:20px}
+    .calendar-card{border:1px solid #dfe9e7;border-radius:14px;padding:18px;overflow:hidden}
+    .calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#3d4c50;font-weight:700}
+    .calendar-arrow{width:38px;height:38px;border:0;background:#fff;color:#3d4c50;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;border-radius:10px}
+    .calendar-arrow:hover{background:#f4f8f7;color:#0f766e}
     .calendar-days,.calendar-dates{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
     .calendar-dates{margin-top:18px}
-    .calendar-days span{font-size:14px;font-weight:700;color:#64748b;background:#f8fafc;border-radius:10px;padding:10px 0}
-    .calendar-date{font-size:15px;color:#334155;border-radius:10px;padding:9px 0;min-height:40px;background:#fff;border:1px solid #eef2f7;display:block}
+    .calendar-days span{font-size:14px;font-weight:700;color:#5d6d70;background:#f4f8f7;border-radius:10px;padding:10px 0}
+    .calendar-date{font-size:15px;color:#3d4c50;border-radius:10px;padding:9px 0;min-height:40px;background:#fff;border:1px solid #eaf1f0;display:block}
     .calendar-dates .calendar-date{pointer-events:none}
-    .calendar-date:hover{background:#fff;border-color:#eef2f7;color:#334155}
-    .calendar-date.selected{background:#3156d3;border-color:#3156d3;color:#fff;font-weight:700}
+    .calendar-date:hover{background:#fff;border-color:#eaf1f0;color:#3d4c50}
+    .calendar-date.selected{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:700}
     .calendar-date.empty{background:transparent;color:transparent;border-color:transparent;pointer-events:none}
     .calendar-date.sun{color:#ef4444;background:#fff5f5;border-color:#fee2e2}
     .calendar-date.sun.selected{background:#fff5f5;border-color:#fee2e2;color:#ef4444}
@@ -24,13 +24,13 @@
     .slot-list.hidden{display:none}
     .slot-empty-message{display:none;padding:18px 16px;border-radius:12px;border:1px dashed #fecaca;background:#fff5f5;color:#dc2626;font-size:15px;font-weight:600;text-align:center}
     .slot-empty-message.show{display:block}
-    .slot-item{display:flex;justify-content:flex-start;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid #c6efd2;background:#f0fff4;color:#15803d;font-size:15px;font-weight:600;transition:.2s}
-    .slot-item.off{border-color:#eceff4;background:#f8fafc;color:#98a2b3}
+    .slot-item{display:flex;justify-content:flex-start;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid #a9d2cc;background:#e8f3f1;color:#0f766e;font-size:15px;font-weight:600;transition:.2s}
+    .slot-item.off{border-color:#dfe9e7;background:#f4f8f7;color:#8a9b9b}
     .slot-item.full{border-color:#fecaca;background:#fff1f2;color:#dc2626}
-    .slot-item.available{border-color:#c6efd2;background:#f0fff4;color:#15803d}
-    .booking-form-card{background:#fff;border:1px solid #efefef;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-    .booking-info-strip{background:#e9fbe9;color:#5a7b65;border-radius:999px;padding:10px 16px;font-size:14px;text-align:center;margin-top:14px}
-    .booking-form-card .form-label{font-weight:700;color:#475467;font-size:15px}
+    .slot-item.available{border-color:#a9d2cc;background:#e8f3f1;color:#0f766e}
+    .booking-form-card{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(19,78,74,.04)}
+    .booking-info-strip{background:#e8f3f1;color:#3d4c50;border-radius:999px;padding:10px 16px;font-size:14px;text-align:center;margin-top:14px}
+    .booking-form-card .form-label{font-weight:700;color:#3d4c50;font-size:15px}
     .booking-form-card .form-control,.booking-form-card .form-select{border-radius:10px;height:44px}
     .booking-form-card textarea.form-control{height:auto}
 </style>
@@ -77,9 +77,9 @@
             <div class="col-lg-4">
                 <label class="form-label">Guru BK</label>
                 <select name="id_guru" class="form-select" required>
-                    <option value="" disabled selected hidden>Silahkan pilih Guru BK</option>
+                    <option value="" disabled hidden @selected(!old('id_guru'))>Silahkan pilih Guru BK</option>
                     @foreach($gurus as $g)
-                        <option value="{{ $g->id_guru }}">{{ $g->nama_guru }}</option>
+                        <option value="{{ $g->id_guru }}" @selected(old('id_guru') === $g->id_guru)>{{ $g->nama_guru }}</option>
                     @endforeach
                 </select>
             </div>
@@ -98,7 +98,7 @@
             </div>
             <div class="col-lg-4">
                 <label class="form-label">Topik Konseling</label>
-                <input type="text" name="topik_konseling" class="form-control" placeholder="Masukkan topik konseling" required>
+                <input type="text" name="topik_konseling" value="{{ old('topik_konseling') }}" maxlength="150" class="form-control" placeholder="Masukkan topik konseling" required>
             </div>
             <div class="col-lg-4">
                 <label class="form-label">Kategori Kasus</label>
@@ -123,12 +123,12 @@
             </div>
             <div class="col-12">
                 <label class="form-label">Alasan Pengajuan</label>
-                <textarea name="alasan_pengajuan" rows="3" class="form-control" placeholder="Tuliskan alasan pengajuan" required></textarea>
+                <textarea name="alasan_pengajuan" rows="3" class="form-control" placeholder="Tuliskan alasan pengajuan" required>{{ old('alasan_pengajuan') }}</textarea>
             </div>
         </div>
         <div class="d-flex justify-content-end gap-3 mt-4">
             <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary px-5" style="border-radius:10px">Batal</a>
-            <button class="btn btn-primary px-5" style="border-radius:10px;background:#3156d3;border-color:#3156d3">Ajukan</button>
+            <button class="btn btn-primary px-5" style="border-radius:10px;background:#0f766e;border-color:#0f766e">Ajukan</button>
         </div>
         <div class="booking-info-strip">Status pengajuan akan tersimpan sebagai pending setelah berhasil diajukan.</div>
     </form>

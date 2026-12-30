@@ -1,0 +1,95 @@
+/*
+ * Tema "Teduh" (acuan: referensi/tampilan.jpeg).
+ * Sidebar #134e4a, tombol #0f766e, aksen #f59e72, latar #f4f8f7, teks #1f2a2e.
+ * Awalan "html body" diperlukan karena gaya tiap halaman dimuat setelah file ini.
+ */
+:root{
+    --tombol:#0f766e;--tombol-gelap:#115e59;--aksen:#f59e72;--garis:#dfe9e7;
+    --sudut-kartu:16px;--sudut-tombol:12px;--bayangan:0 1px 3px rgba(19,78,74,.06);
+    --bs-primary:#0f766e;--bs-primary-rgb:15,118,110;--bs-success:#0f766e;--bs-success-rgb:15,118,110;
+    --bs-link-color:#0f766e;--bs-link-color-rgb:15,118,110;--bs-link-hover-color:#115e59;--bs-link-hover-color-rgb:17,94,89;
+    --bs-body-color:#1f2a2e;--bs-body-color-rgb:31,42,46;--bs-secondary-color:#5d6d70;--bs-border-color:#dfe9e7;
+}
+
+/* Sidebar */
+html body .side{border-right:0}
+html body .brand,html body .nav-divider{border-color:rgba(255,255,255,.14)}
+html body .nav-divider{background:rgba(255,255,255,.14)}
+html body .navx{border-radius:var(--sudut-tombol)}
+html body .navx:hover{background:rgba(255,255,255,.09)!important}
+html body .navx.active{background:var(--tombol)!important}
+html body .nav-dropdown .nav-parent,html body .nav-dropdown .nav-parent.active{background:transparent!important}
+html body .subnav{border-radius:10px}
+html body .subnav:hover{background:rgba(255,255,255,.09)}
+html body .subnav.active{background:var(--tombol)}
+
+/* Bilah atas menyatu dengan latar */
+html body .top{background:#f4f8f7;border-bottom:1px solid var(--garis)}
+html body .hamburger-admin{border:0;border-radius:var(--sudut-tombol);box-shadow:var(--bayangan)}
+html body .notif{color:#1f2a2e;border-radius:999px}
+html body .notif-dropdown,html body .profile-dropdown{border:0;border-radius:var(--sudut-kartu)}
+
+/* Kontainer: putih, membulat, tanpa garis tepi */
+html body :is(.cardx,.stat,.mock-menu-card,.student-panel,.student-stat-card,.booking-panel,.booking-form-card,.booking-detail-card,.kues-panel,.history-panel,.history-card-mini,.history-stat,.kategori-panel,.kategori-summary-card,.kategori-search-card,.new-chat-card){
+    border:0;border-radius:var(--sudut-kartu);box-shadow:var(--bayangan);
+}
+html body .chat-mock-card{border:0;border-radius:var(--sudut-kartu);box-shadow:var(--bayangan)}
+html body :is(.detail-field,.detail-box,.calendar-card,.question-item,.answer-box,.booking-hero,.room-info-card,.q-row,.student-quick){border-radius:var(--sudut-tombol)}
+html body .mock-menu-icon{border-radius:14px}
+
+/* Tombol */
+html body .btn{border-radius:var(--sudut-tombol)}
+html body .btn-sm{border-radius:10px}
+html body .input-group>.btn:not(:first-child){border-start-start-radius:0;border-end-start-radius:0}
+html body :is(.btn-primary,.btn-success,.btn-green,.btn-purple){
+    --bs-btn-disabled-bg:#0f766e;--bs-btn-disabled-border-color:#0f766e;
+    background:var(--tombol)!important;border-color:var(--tombol)!important;color:#fff!important;
+}
+html body :is(.btn-primary,.btn-success,.btn-green,.btn-purple):is(:hover,:active,:focus-visible){background:var(--tombol-gelap)!important;border-color:var(--tombol-gelap)!important}
+html body :is(.btn-outline-primary,.btn-outline-success){
+    --bs-btn-color:#0f766e;--bs-btn-border-color:#a9d2cc;--bs-btn-hover-bg:#0f766e;--bs-btn-hover-border-color:#0f766e;
+    --bs-btn-active-bg:#115e59;--bs-btn-active-border-color:#115e59;
+}
+html body .btn-outline-secondary{
+    --bs-btn-color:#3d4c50;--bs-btn-border-color:#bccbc8;--bs-btn-hover-bg:#e8f3f1;--bs-btn-hover-color:#134e4a;--bs-btn-hover-border-color:#a9d2cc;
+    --bs-btn-active-bg:#d9ece9;--bs-btn-active-color:#134e4a;--bs-btn-active-border-color:#a9d2cc;
+}
+html body :is(a,button):focus-visible{outline:2px solid var(--tombol);outline-offset:2px}
+html body .side :is(a,button):focus-visible{outline-color:var(--aksen)}
+
+/* Isian; fokus memakai warna tombol */
+html body :is(.form-control,.form-select,.input-group-text,.search-light,.history-search,.history-filter){border-color:var(--garis);border-radius:10px}
+html body .input-group>:not(:first-child){border-start-start-radius:0;border-end-start-radius:0}
+html body .input-group>:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}
+html body :is(input,select,textarea):focus,html body :is(.form-control,.form-select):focus{border-color:var(--tombol)!important}
+html body :is(.form-check-input:checked,input[type=radio]:checked){accent-color:var(--tombol)}
+html body input[type=radio],html body input[type=checkbox]{accent-color:var(--tombol)}
+
+/* Badge dan status */
+html body .badge{border-radius:999px;font-weight:600}
+html body .badge.text-bg-primary{background:#d9ece9!important;color:#134e4a!important}
+html body .badge.text-bg-success{background:var(--tombol)!important;color:#fff!important}
+html body .badge.text-bg-warning,html body .badge.text-bg-info{background:var(--aksen)!important;color:#1f2a2e!important}
+html body .badge.text-bg-secondary{background:#eaf1f0!important;color:#3d4c50!important}
+html body .unread-pill{background:var(--aksen);color:#1f2a2e;border-radius:999px}
+
+/* Tab, tabel, halaman */
+html body .nav-pills .nav-link{border-radius:var(--sudut-tombol);color:#134e4a}
+html body .nav-pills .nav-link.active{background:var(--tombol)!important;color:#fff!important}
+html body .nav-tabs .nav-link:not(.active){color:#134e4a}
+html body :is(.table,.kategori-table,.history-table,.student-booking-table) thead th{background:#e8f3f1!important;color:#134e4a!important;border-bottom:0}
+html body :is(.table,.kategori-table,.history-table,.student-booking-table) thead th:first-child{border-radius:10px 0 0 10px}
+html body :is(.table,.kategori-table,.history-table,.student-booking-table) thead th:last-child{border-radius:0 10px 10px 0}
+html body .table{--bs-table-color:#1f2a2e;--bs-table-hover-bg:#f4f8f7;--bs-table-border-color:#eaf1f0}
+html body .custom-page-link{border-radius:10px}
+
+/* Pemberitahuan */
+html body .alert{border-radius:var(--sudut-tombol)}
+html body :is(.alert-info,.alert-success){--bs-alert-color:#134e4a;--bs-alert-bg:#d9ece9;--bs-alert-border-color:#a9d2cc}
+html body .alert-warning{--bs-alert-color:#7a3a17;--bs-alert-bg:#fde6da;--bs-alert-border-color:#f8c9b0}
+
+/* Chat */
+html body .day-divider{width:fit-content;padding:4px 14px}
+html body :is(.chat-contact,.chat-room-item,.history-room-link).active :is(.chat-avatar,.history-avatar){background:#fff}
+html body .btn-darkx{background:#134e4a;border-color:#134e4a;color:#fff}
+html body .btn-darkx:hover{background:#0f3f3c;border-color:#0f3f3c;color:#fff}

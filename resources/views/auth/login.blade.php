@@ -3,23 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+    <meta name="theme-color" content="#134e4a">
     <title>Login</title>
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link href="/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root{
-            --blue:#0f4aa8;
-            --blue-dark:#0b2f72;
-            --green:#18b900;
-            --line:#e5e7eb;
-            --text:#111827;
+            --blue:#0f766e;
+            --blue-dark:#134e4a;
+            --green:#0f766e;
+            --line:#dfe9e7;
+            --text:#1f2a2e;
         }
         *{box-sizing:border-box}
         body{
             margin:0;
             min-height:100vh;
             font-family:"Times New Roman",Times,serif;
-            background:#f4f7fb;
+            background:#f4f8f7;
             color:var(--text);
         }
         .login-page{
@@ -29,7 +30,7 @@
         }
         .left-side{
             position:relative;
-            background:linear-gradient(135deg,var(--blue-dark),var(--blue));
+            background:var(--blue-dark);
             color:#fff;
             display:flex;
             flex-direction:column;
@@ -54,7 +55,7 @@
             width:300px;
             height:300px;
             border-radius:50%;
-            background:rgba(24,185,0,.22);
+            background:rgba(245,158,114,.28);
             bottom:-90px;
             right:-70px;
         }
@@ -93,7 +94,7 @@
         .brand-sub{
             font-size:22px;
             line-height:1.35;
-            color:#edf4ff;
+            color:#e8f3f1;
         }
         .right-side{
             background:#fff;
@@ -109,7 +110,7 @@
             font-size:42px;
             font-weight:bold;
             margin:0 0 34px;
-            color:#111827;
+            color:#1f2a2e;
         }
         .form-label{
             font-size:20px;
@@ -124,14 +125,14 @@
             left:16px;
             top:50%;
             transform:translateY(-50%);
-            color:#6b7280;
+            color:#5d6d70;
             font-size:20px;
         }
         .form-control{
             height:54px;
             font-size:19px;
-            border:1px solid #d7dce6;
-            border-radius:8px;
+            border:1px solid #dfe9e7;
+            border-radius:12px;
             padding-left:48px;
             font-family:"Times New Roman",Times,serif;
             background:#fff;
@@ -141,7 +142,7 @@
         }
         input:focus,.form-control:focus{
             outline:none!important;
-            border-color:#d7dce6!important;
+            border-color:#0f766e!important;
         }
         .toggle-password{
             position:absolute;
@@ -150,28 +151,28 @@
             transform:translateY(-50%);
             border:0;
             background:transparent;
-            color:#6b7280;
+            color:#5d6d70;
             font-size:20px;
         }
         .forgot{
-            color:#0f4aa8;
+            color:#0f766e;
             text-decoration:none;
             font-size:18px;
         }
 
         .login-subtitle{
             font-size:20px;
-            color:#6b7280;
+            color:#5d6d70;
             margin:-24px 0 30px;
         }
         .support-text{
             margin-top:18px;
             text-align:center;
             font-size:18px;
-            color:#374151;
+            color:#3d4c50;
         }
         .administrator-link{
-            color:#0f4aa8;
+            color:#0f766e;
             font-weight:bold;
             text-decoration:none;
         }
@@ -179,24 +180,24 @@
             text-decoration:underline;
         }
 
-        .demo-note{margin-top:20px;padding:14px 16px;border:1px solid #cfdcf3;border-radius:8px;background:#f1f6ff;font-size:17px;line-height:1.35}
-        .demo-note-title{font-weight:bold;color:#0b2f72;margin-bottom:8px}
+        .demo-note{margin-top:20px;padding:14px 16px;border:1px solid #a9d2cc;border-radius:12px;background:#e8f3f1;font-size:17px;line-height:1.35}
+        .demo-note-title{font-weight:bold;color:#134e4a;margin-bottom:8px}
         .demo-note-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
-        .demo-note-list span{display:block;font-size:15px;color:#4b5563}
+        .demo-note-list span{display:block;font-size:15px;color:#5d6d70}
         .forgot:hover{text-decoration:underline}
         .btn-login{
             width:100%;
             height:54px;
             margin-top:14px;
             border:0;
-            border-radius:8px;
-            background:#0f4aa8;
+            border-radius:12px;
+            background:#0f766e;
             color:#fff;
             font-size:21px;
             font-weight:bold;
             font-family:"Times New Roman",Times,serif;
         }
-        .btn-login:hover{background:#0b2f72}
+        .btn-login:hover{background:#134e4a}
         @media(max-width:900px){
             .login-page{grid-template-columns:1fr}
             .left-side{min-height:320px;padding:42px 24px}

@@ -40,7 +40,7 @@
                 @if($fotoUrl = \App\Support\FotoProfil::url($user->foto_profile))
                     <img src="{{ $fotoUrl }}" alt="Foto Profil">
                 @else
-                    <i class="bi bi-person" style="font-size:38px;color:#94a3b8"></i>
+                    <i class="bi bi-person" style="font-size:38px;color:#8a9b9b"></i>
                 @endif
             </div>
             <div>

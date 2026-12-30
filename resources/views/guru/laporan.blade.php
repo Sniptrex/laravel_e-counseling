@@ -8,7 +8,7 @@
         <i class="bi bi-plus-lg"></i> Tambah Laporan
     </a>
     <div class="d-flex gap-2">
-        <a href="{{ route('guru.laporan.download.pdf', request()->only(['start_date', 'end_date', 'search'])) }}" class="btn btn-danger">
+        <a href="{{ route('guru.laporan.download.pdf', request()->only(['start_date', 'end_date', 'search'])) }}" class="btn btn-darkx">
             <i class="bi bi-file-earmark-pdf"></i> Unduh PDF
         </a>
         <a href="{{ route('guru.laporan.download.excel', request()->only(['start_date', 'end_date', 'search'])) }}" class="btn btn-success">

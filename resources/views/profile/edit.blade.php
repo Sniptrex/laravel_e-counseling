@@ -16,7 +16,7 @@
             @if($profilePhotoUrl)
                 <img id="profilePreviewImage" class="profile-photo-img" src="{{ $profilePhotoUrl }}?v={{ session('auth_photo_version', time()) }}" alt="Foto Profil">
             @else
-                <i id="profilePreviewIcon" class="bi bi-person" style="font-size:54px;color:#94a3b8"></i>
+                <i id="profilePreviewIcon" class="bi bi-person" style="font-size:54px;color:#8a9b9b"></i>
             @endif
         </div>
         <div class="profile-photo-info">

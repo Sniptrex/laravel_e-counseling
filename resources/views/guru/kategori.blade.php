@@ -91,21 +91,21 @@
 <style>
     .kategori-crud-page{margin-top:22px}
     .kategori-summary-row{display:flex;align-items:center;gap:18px;margin-bottom:22px;flex-wrap:wrap}
-    .kategori-summary-card{background:#fff;border:1px solid #edf1f7;border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;min-width:240px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-    .kategori-summary-icon{width:54px;height:54px;border-radius:16px;background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:26px}
-    .kategori-summary-number{font-size:28px;font-weight:800;color:#111827;line-height:1}
-    .kategori-search-card{background:#fff;border:1px solid #edf1f7;border-radius:14px;padding:18px;display:flex;align-items:center;gap:12px;flex:1;min-width:360px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+    .kategori-summary-card{background:#fff;border:1px solid #dfe9e7;border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;min-width:240px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
+    .kategori-summary-icon{width:54px;height:54px;border-radius:16px;background:#d9ece9;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:26px}
+    .kategori-summary-number{font-size:28px;font-weight:800;color:#1f2a2e;line-height:1}
+    .kategori-search-card{background:#fff;border:1px solid #dfe9e7;border-radius:14px;padding:18px;display:flex;align-items:center;gap:12px;flex:1;min-width:360px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
     .kategori-search-card .input-group{max-width:520px}
-    .kategori-panel{background:#fff;border:1px solid #edf1f7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+    .kategori-panel{background:#fff;border:1px solid #dfe9e7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
     .kategori-panel-full{width:100%}
-    .kategori-panel-title{font-size:22px;font-weight:800;color:#111827}
-    .kategori-table thead th{background:#233bbd;color:#fff;border:0;font-size:16px;padding:14px 16px}
+    .kategori-panel-title{font-size:22px;font-weight:800;color:#1f2a2e}
+    .kategori-table thead th{background:#0f766e;color:#fff;border:0;font-size:16px;padding:14px 16px}
     .kategori-table thead th:first-child{border-radius:10px 0 0 10px}
     .kategori-table thead th:last-child{border-radius:0 10px 10px 0}
-    .kategori-table tbody td{padding:16px;border-bottom:1px solid #eef2f7;vertical-align:middle;font-size:16px}
+    .kategori-table tbody td{padding:16px;border-bottom:1px solid #eaf1f0;vertical-align:middle;font-size:16px}
     .btn-icon-action{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
-    .btn-darkx{background:#1f2bd7;color:#fff;border:0;border-radius:8px}
-    .btn-darkx:hover{background:#1720a8;color:#fff}
+    .btn-darkx{background:#0f766e;color:#fff;border:0;border-radius:8px}
+    .btn-darkx:hover{background:#115e59;color:#fff}
     .form-control,.form-select{border-radius:10px;min-height:48px}
     .btn-kategori-add{padding:.55rem 1rem;font-size:15px;border-radius:10px;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
     @media(max-width:768px){

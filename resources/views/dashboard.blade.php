@@ -3,8 +3,8 @@
 @if($role === 'admin')
     <div class="mb-4">
         <div style="font-size:34px;font-weight:bold;line-height:1.15">Selamat Pagi Admin</div>
-        <div style="font-size:21px;color:#6b7280;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
-        <div style="font-size:21px;color:#6b7280;margin-top:22px">Ringkasan data user pada sistem.</div>
+        <div style="font-size:21px;color:#5d6d70;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
+        <div style="font-size:21px;color:#5d6d70;margin-top:22px">Ringkasan data user pada sistem.</div>
     </div>
 
     <div class="row g-4 mb-4">
@@ -108,17 +108,17 @@
 @elseif($role === 'guru_bk')
     @php
         $ringkasan = [
-            ['Total Siswa', $stats['siswa'], 'bi-people', '#dbeafe', '#2563eb'],
-            ['Menunggu Konfirmasi', $stats['menunggu'], 'bi-hourglass-split', '#fff1c7', '#b77900'],
-            ['Jadwal Disetujui', $stats['jadwal_disetujui'], 'bi-calendar-check', '#dcfce7', '#15803d'],
-            ['Laporan Konseling', $stats['laporan'], 'bi-journal-text', '#efe6ff', '#7b25d9'],
+            ['Total Siswa', $stats['siswa'], 'bi-people', '#d9ece9', '#0f766e'],
+            ['Menunggu Konfirmasi', $stats['menunggu'], 'bi-hourglass-split', '#fde6da', '#9a4a1f'],
+            ['Jadwal Disetujui', $stats['jadwal_disetujui'], 'bi-calendar-check', '#d9ece9', '#0f766e'],
+            ['Laporan Konseling', $stats['laporan'], 'bi-journal-text', '#d9ece9', '#0f766e'],
         ];
-        $warnaKelas = ['VII' => '#18b900', 'VIII' => '#ef233c', 'IX' => '#4169e1'];
+        $warnaKelas = ['VII' => '#0f766e', 'VIII' => '#f59e72', 'IX' => '#8cc5bd'];
         $batasVII = $siswaDistribution['VII']['persen'];
         $batasVIII = $batasVII + $siswaDistribution['VIII']['persen'];
         $diagramDistribusi = $totalSiswaTerklasifikasi > 0
-            ? "conic-gradient(#18b900 0% {$batasVII}%, #ef233c {$batasVII}% {$batasVIII}%, #4169e1 {$batasVIII}% 100%)"
-            : 'conic-gradient(#e5e7eb 0% 100%)';
+            ? "conic-gradient(#0f766e 0% {$batasVII}%, #f59e72 {$batasVII}% {$batasVIII}%, #8cc5bd {$batasVIII}% 100%)"
+            : 'conic-gradient(#dfe9e7 0% 100%)';
     @endphp
     <style>
         .guru-dash .cardx,.guru-dash .stat{border-radius:14px}
@@ -133,25 +133,25 @@
         .guru-dash .guru-pie{display:flex;align-items:center;justify-content:center}
         .guru-pie-total{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
         .guru-pie-total b{font-size:26px}
-        .guru-pie-total span{font-size:14px;color:#6b7280}
+        .guru-pie-total span{font-size:14px;color:#5d6d70}
         .guru-kelas{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
         .guru-kelas-label{display:flex;justify-content:space-between;flex-wrap:wrap;column-gap:10px;font-size:16px;margin-bottom:5px}
-        .guru-track{height:10px;border-radius:999px;background:#eef1f6;overflow:hidden}
+        .guru-track{height:10px;border-radius:999px;background:#eaf1f0;overflow:hidden}
         .guru-track span{display:block;height:100%;border-radius:999px}
         .guru-statistik-kasus .guru-track{height:14px}
-        .guru-kosong{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#6b7280;padding:18px 0}
-        .guru-kosong i{font-size:42px;color:#a8b1c0;line-height:1;margin-bottom:10px}
+        .guru-kosong{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5d6d70;padding:18px 0}
+        .guru-kosong i{font-size:42px;color:#8a9b9b;line-height:1;margin-bottom:10px}
         .guru-chat-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-        .guru-chat-tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#f5f7fb;color:var(--text);text-decoration:none;line-height:1.15}
-        .guru-chat-tile:hover{background:#eaeff8;color:var(--text)}
+        .guru-chat-tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#f4f8f7;color:var(--text);text-decoration:none;line-height:1.15}
+        .guru-chat-tile:hover{background:#e8f3f1;color:var(--text)}
         .guru-chat-tile i{font-size:26px}
         .guru-chat-tile b{display:block;font-size:24px}
-        .guru-chat-tile span{font-size:15px;color:#6b7280}
-        .guru-booking-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #eef1f6;color:var(--text);text-decoration:none}
+        .guru-chat-tile span{font-size:15px;color:#5d6d70}
+        .guru-booking-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #eaf1f0;color:var(--text);text-decoration:none}
         .guru-booking-item:first-of-type{border-top:0}
         .guru-booking-item:hover .guru-booking-nama{text-decoration:underline}
         .guru-booking-nama{font-weight:700;line-height:1.25}
-        .guru-booking-item small{color:#6b7280;font-size:15px}
+        .guru-booking-item small{color:#5d6d70;font-size:15px}
         .guru-booking-item .badge{flex:none;max-width:110px;white-space:normal}
         .guru-dash .guru-status-card,.guru-dash .guru-statistik-kasus{min-height:0}
         @media(max-width:600px){.guru-kelas{flex:1 1 100%}.guru-dash .guru-pie{margin:0 auto}.guru-chat-tile{padding:12px 10px;gap:9px}}
@@ -160,7 +160,7 @@
     <div class="guru-dash">
     <div class="mb-4">
         <div style="font-size:34px;font-weight:bold;line-height:1.15">Selamat Datang, Guru BK</div>
-        <div style="font-size:21px;color:#6b7280;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
+        <div style="font-size:21px;color:#5d6d70;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
     </div>
 
     <div class="row g-4 mb-4">
@@ -241,7 +241,7 @@
                 @forelse($kategoriStats as $k)
                     <div class="chart-row">
                         <div class="chart-label">{{ $k->nama_kategori ?: 'Belum Dikategori' }} ({{ $k->total }})</div>
-                        <div class="guru-track"><span style="width:{{ round(($k->total / $kategoriMax) * 100) }}%;background:#4169e1"></span></div>
+                        <div class="guru-track"><span style="width:{{ round(($k->total / $kategoriMax) * 100) }}%;background:#0f766e"></span></div>
                     </div>
                 @empty
                     <div class="guru-kosong">
@@ -258,11 +258,11 @@
                 </div>
                 <div class="guru-chat-tiles">
                     <a href="{{ route('guru.respon.konseling') }}" class="guru-chat-tile">
-                        <i class="bi bi-chat-dots" style="color:#2563eb"></i>
+                        <i class="bi bi-chat-dots" style="color:#0f766e"></i>
                         <div><b>{{ $chatStatus['konseling'] }}</b><span>Chat Konseling</span></div>
                     </a>
                     <a href="{{ route('guru.respon.ecurhat') }}" class="guru-chat-tile">
-                        <i class="bi bi-chat-heart" style="color:#d6336c"></i>
+                        <i class="bi bi-chat-heart" style="color:#9a4a1f"></i>
                         <div><b>{{ $chatStatus['ecurhat'] }}</b><span>E-Curhat</span></div>
                     </a>
                 </div>
@@ -300,20 +300,20 @@
     ];
 @endphp
 <style>
-    .student-stat-card{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid #f0f0f0;border-radius:22px;background:#fff;min-height:118px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+    .student-stat-card{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid #dfe9e7;border-radius:22px;background:#fff;min-height:118px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
     .student-stat-icon{width:58px;height:58px;min-width:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;flex:0 0 58px}
     .student-stat-content{display:flex;flex-direction:column;justify-content:center;line-height:1.18}
-    .student-stat-card h6{margin:2px 0 0;font-size:18px;color:#5d6b86;font-weight:500;line-height:1.2}
-    .student-stat-card .count{font-size:24px;font-weight:700;color:#101828;line-height:1}
-    .student-panel{background:#fff;border:1px solid #efefef;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.04);height:100%}
+    .student-stat-card h6{margin:2px 0 0;font-size:18px;color:#5d6d70;font-weight:500;line-height:1.2}
+    .student-stat-card .count{font-size:24px;font-weight:700;color:#1f2a2e;line-height:1}
+    .student-panel{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:22px;box-shadow:0 2px 8px rgba(19,78,74,.04);height:100%}
     .student-panel-tight{padding:18px 22px}
     .student-panel-title{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}
-    .student-panel-sub{font-size:16px;color:#667085;margin-bottom:16px}
-    .search-light{background:#f8fafc;border:1px solid #e7ebf3;border-radius:12px;padding:11px 14px;font-size:16px;width:100%}
+    .student-panel-sub{font-size:16px;color:#5d6d70;margin-bottom:16px}
+    .search-light{background:#f4f8f7;border:1px solid #dfe9e7;border-radius:12px;padding:11px 14px;font-size:16px;width:100%}
     .student-booking-table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;overflow:hidden;border-radius:12px}
-    .student-booking-table th{background:#2342cc;color:#fff;padding:12px 14px;font-weight:700}
+    .student-booking-table th{background:#0f766e;color:#fff;padding:12px 14px;font-weight:700}
     .student-booking-table th:first-child{border-top-left-radius:10px}.student-booking-table th:last-child{border-top-right-radius:10px}
-    .student-booking-table td{padding:14px;border-bottom:1px solid #eef2f7;vertical-align:top}
+    .student-booking-table td{padding:14px;border-bottom:1px solid #eaf1f0;vertical-align:top}
     .student-booking-table tr:last-child td{border-bottom:none}
     .student-status{
         display:inline-flex;
@@ -330,50 +330,50 @@
         white-space:normal;
         overflow-wrap:normal;
     }
-    .student-status.blue{background:#dbeafe;color:#3156d3}.student-status.yellow{background:#ffe7a6;color:#ad7e00}.student-status.green{background:#dcfce7;color:#15803d}
+    .student-status.blue{background:#d9ece9;color:#0f766e}.student-status.yellow{background:#fde6da;color:#9a4a1f}.student-status.green{background:#d9ece9;color:#0f766e}
     .student-action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .student-quick{border:1px solid #e7ebf3;border-radius:14px;padding:14px 10px;text-align:center;text-decoration:none;color:#111827;background:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:center}
-    .student-quick:hover{background:#f8fbff;color:#111827}
-    .student-quick i{font-size:28px;color:#3454e4;display:block;margin-bottom:10px}
+    .student-quick{border:1px solid #dfe9e7;border-radius:14px;padding:14px 10px;text-align:center;text-decoration:none;color:#1f2a2e;background:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:center}
+    .student-quick:hover{background:#e8f3f1;color:#1f2a2e}
+    .student-quick i{font-size:28px;color:#0f766e;display:block;margin-bottom:10px}
     .edu-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
     .edu-list{display:grid;grid-auto-rows:1fr;gap:10px}
-    .article-pill{background:#eef2ff;color:#2342cc;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.25;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;transition:background .15s,color .15s}
-    .article-pill.active,.article-pill:hover{background:#3156d3;color:#fff}
+    .article-pill{background:#e8f3f1;color:#0f766e;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.25;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;transition:background .15s,color .15s}
+    .article-pill.active,.article-pill:hover{background:#0f766e;color:#fff}
     .article-pill i{flex:none;font-size:15px}
-    .edu-carousel-frame{position:relative;min-height:190px;border-radius:12px;overflow:hidden;background:#f8fafc}
+    .edu-carousel-frame{position:relative;min-height:190px;border-radius:12px;overflow:hidden;background:#f4f8f7}
     .edu-carousel-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .edu-carousel-frame button{position:absolute;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2342cc;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 6px rgba(15,23,42,.2)}
-    .edu-carousel-frame button:hover{background:#3156d3;color:#fff}
+    .edu-carousel-frame button{position:absolute;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 6px rgba(19,78,74,.2)}
+    .edu-carousel-frame button:hover{background:#0f766e;color:#fff}
     #eduPrev{left:10px}#eduNext{right:10px}
     @media (max-width: 600px){.edu-grid{grid-template-columns:minmax(0,1fr)}.edu-carousel-frame{order:-1;aspect-ratio:16/10}}
 </style>
 <div class="mb-4">
     <div style="font-size:34px;font-weight:700;line-height:1.15">Selamat Datang, Siswa</div>
-    <div style="font-size:20px;color:#6b7280;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
+    <div style="font-size:20px;color:#5d6d70;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
 </div>
 <div class="row g-4 mb-4">
     <div class="col-md-6 col-xl-3">
         <div class="student-stat-card">
-            <div class="student-stat-icon" style="background:#dbeafe;color:#3454e4"><i class="bi bi-list-check"></i></div>
+            <div class="student-stat-icon" style="background:#d9ece9;color:#0f766e"><i class="bi bi-list-check"></i></div>
             <div class="student-stat-content"><div class="count">{{ $stats['booking'] }}</div><h6>Booking Aktif</h6></div>
         </div>
     </div>
     <div class="col-md-6 col-xl-3">
         <div class="student-stat-card">
-            <div class="student-stat-icon" style="background:#ffe4ef;color:#ef4b8a"><i class="bi bi-patch-question"></i></div>
-            <div class="student-stat-content"><div class="count">{{ max(1, $stats['kuesioner']) }}</div><h6>Kuesioner Baru</h6></div>
+            <div class="student-stat-icon" style="background:#fde6da;color:#9a4a1f"><i class="bi bi-patch-question"></i></div>
+            <div class="student-stat-content"><div class="count">{{ $stats['kuesioner_baru'] }}</div><h6>Kuesioner Baru</h6></div>
         </div>
     </div>
     <div class="col-md-6 col-xl-3">
         <div class="student-stat-card">
-            <div class="student-stat-icon" style="background:#dcfce7;color:#16a34a"><i class="bi bi-chat-dots"></i></div>
+            <div class="student-stat-icon" style="background:#d9ece9;color:#0f766e"><i class="bi bi-chat-dots"></i></div>
             <div class="student-stat-content"><div class="count">{{ $stats['chat'] }}</div><h6>Riwayat Obrolan</h6></div>
         </div>
     </div>
     <div class="col-md-6 col-xl-3">
         <div class="student-stat-card">
-            <div class="student-stat-icon" style="background:#efe6ff;color:#8b5cf6"><i class="bi bi-chat-square-text"></i></div>
-            <div class="student-stat-content"><div class="count">{{ max(1, $stats['chat_aktif']) }}</div><h6>Chat Konseling<br>Tersedia</h6></div>
+            <div class="student-stat-icon" style="background:#d9ece9;color:#0f766e"><i class="bi bi-chat-square-text"></i></div>
+            <div class="student-stat-content"><div class="count">{{ $stats['chat_aktif'] }}</div><h6>Chat Konseling<br>Tersedia</h6></div>
         </div>
     </div>
 </div>
@@ -382,7 +382,7 @@
         <div class="student-panel h-100">
             <div class="student-panel-title">Jadwal & Riwayat Booking</div>
             <div class="student-panel-sub">Pantau pengajuan booking konseling dan jadwal yang akan datang.</div>
-            <input type="text" class="search-light mb-3" placeholder="Cari jadwal atau riwayat booking...">
+            <form method="get" action="{{ route('siswa.booking.index') }}"><input type="search" name="q" class="search-light mb-3" placeholder="Cari jadwal atau riwayat booking..."></form>
             <div class="table-responsive">
                 <table class="student-booking-table">
                     <thead>
@@ -408,7 +408,7 @@
                 </table>
             </div>
             <div class="d-flex gap-3 mt-4">
-                <a href="{{ route('siswa.booking.create') }}" class="btn btn-success px-4" style="background:#0ea51a;border-color:#0ea51a;border-radius:10px">Ajukan Booking Baru</a>
+                <a href="{{ route('siswa.booking.create') }}" class="btn btn-success px-4" style="background:#0f766e;border-color:#0f766e;border-radius:10px">Ajukan Booking Baru</a>
                 <a href="{{ route('siswa.booking.index') }}" class="btn btn-outline-secondary px-4" style="border-radius:10px">Lihat Semua Riwayat</a>
             </div>
         </div>

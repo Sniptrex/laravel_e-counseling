@@ -4,15 +4,15 @@
     .time-picker-field{position:relative}
     .time-picker-field .form-control{cursor:pointer;padding-right:46px}
     .time-picker-field input[type="time"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:0;position:absolute;right:0;width:44px;height:100%}
-    .time-picker-icon{position:absolute;top:0;right:0;width:44px;height:100%;border:0;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:2}
-    .time-picker-icon:hover,.time-picker-icon:focus{color:#1d4ed8;outline:none}
-    .custom-time-picker{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:250px;padding:14px;background:#fff;border:1px solid #dbe3ee;border-radius:13px;box-shadow:0 14px 32px rgba(15,23,42,.18)}
+    .time-picker-icon{position:absolute;top:0;right:0;width:44px;height:100%;border:0;background:transparent;color:#5d6d70;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:2}
+    .time-picker-icon:hover,.time-picker-icon:focus{color:#0f766e;outline:none}
+    .custom-time-picker{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:250px;padding:14px;background:#fff;border:1px solid #dfe9e7;border-radius:13px;box-shadow:0 14px 32px rgba(19,78,74,.18)}
     .custom-time-picker.show{display:block}
-    .custom-time-title{font-size:14px;font-weight:700;color:#334155;margin-bottom:10px}
+    .custom-time-title{font-size:14px;font-weight:700;color:#3d4c50;margin-bottom:10px}
     .custom-time-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
     .custom-time-controls .form-select{min-height:42px;padding:7px 30px 7px 10px}
-    .custom-time-separator{font-size:22px;font-weight:700;color:#64748b}
-    .custom-time-apply{width:100%;margin-top:12px;border:0;border-radius:9px;padding:9px;background:#1d4ed8;color:#fff;font-weight:700}
+    .custom-time-separator{font-size:22px;font-weight:700;color:#5d6d70}
+    .custom-time-apply{width:100%;margin-top:12px;border:0;border-radius:9px;padding:9px;background:#0f766e;color:#fff;font-weight:700}
 </style>
 @php
     $siswaLainnyaTerpilih = old('id_siswa') && !old('id_booking') && !old('id_obrolan')

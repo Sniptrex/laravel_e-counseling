@@ -26,7 +26,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Nama Kategori</label>
-                <input name="nama_kategori"
+                <input name="nama_kategori" maxlength="30"
                        value="{{ old('nama_kategori', optional($editKategori)->nama_kategori) }}"
                        class="form-control"
                        placeholder="Isi nama kategori kasus"
@@ -56,10 +56,10 @@
 
 <style>
     .kategori-form-page{margin-top:22px}
-    .kategori-form-panel-single{max-width:760px;background:#fff;border:1px solid #edf1f7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-    .kategori-panel-title{font-size:22px;font-weight:800;color:#111827}
-    .btn-darkx{background:#1f2bd7;color:#fff;border:0;border-radius:8px}
-    .btn-darkx:hover{background:#1720a8;color:#fff}
+    .kategori-form-panel-single{max-width:760px;background:#fff;border:1px solid #dfe9e7;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(19,78,74,.05)}
+    .kategori-panel-title{font-size:22px;font-weight:800;color:#1f2a2e}
+    .btn-darkx{background:#0f766e;color:#fff;border:0;border-radius:8px}
+    .btn-darkx:hover{background:#115e59;color:#fff}
     .form-control,.form-select{border-radius:10px;min-height:48px}
 </style>
 @endsection

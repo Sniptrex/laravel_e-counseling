@@ -61,31 +61,31 @@
 </div>
 @else
 <style>
-    .student-room-shell{background:#f6f7fb;margin:-34px -42px;padding:0 0 38px;min-height:calc(100vh - 74px)}
-    .student-room-layout{display:grid;grid-template-columns:330px minmax(0,1fr);background:#fff;border:1px solid #edf1f7;border-radius:0 0 18px 18px;overflow:hidden;min-height:620px}
-    .room-side{border-right:1px solid #edf1f7;background:#fff;padding:22px}
+    .student-room-shell{background:#f4f8f7;margin:-34px -42px;padding:0 0 38px;min-height:calc(100vh - 74px)}
+    .student-room-layout{display:grid;grid-template-columns:330px minmax(0,1fr);background:#fff;border:1px solid #dfe9e7;border-radius:0 0 18px 18px;overflow:hidden;min-height:620px}
+    .room-side{border-right:1px solid #dfe9e7;background:#fff;padding:22px}
     .room-main{display:flex;flex-direction:column;background:#fff}
-    .room-info-card{border:1px solid #edf1f7;border-radius:14px;padding:14px;margin-bottom:12px}
-    .room-head{display:flex;align-items:center;gap:13px;padding:18px 22px;border-bottom:1px solid #edf1f7}
-    .room-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dcfce7;color:#16a34a;font-weight:700}
-    .room-avatar.yellow{background:#fef3c7;color:#d97706}
-    .room-body{flex:1;background:#f8fafc;padding:22px;overflow:auto;min-height:410px}
-    .date-pill{margin:0 auto 18px;background:#e4e9f0;color:#667085;border-radius:999px;padding:7px 18px;width:max-content;font-size:13px}
+    .room-info-card{border:1px solid #dfe9e7;border-radius:14px;padding:14px;margin-bottom:12px}
+    .room-head{display:flex;align-items:center;gap:13px;padding:18px 22px;border-bottom:1px solid #dfe9e7}
+    .room-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#d9ece9;color:#0f766e;font-weight:700}
+    .room-avatar.yellow{background:#fde6da;color:#9a4a1f}
+    .room-body{flex:1;background:#f4f8f7;padding:22px;overflow:auto;min-height:410px}
+    .date-pill{margin:0 auto 18px;background:#eaf1f0;color:#5d6d70;border-radius:999px;padding:7px 18px;width:max-content;font-size:13px}
     .room-bubble{width:fit-content;max-width:64%;border-radius:9px;padding:6px 9px;margin-bottom:7px;line-height:1.3;font-size:16px;overflow-wrap:anywhere}
-    .room-bubble.other{background:#fff;border:1px solid #dbe2f0;border-bottom-left-radius:5px;color:#334155}
-    .room-bubble.me{background:rgba(34,197,94,.18);color:#111827;border:1px solid rgba(34,197,94,.35);margin-left:auto;border-bottom-right-radius:5px}
+    .room-bubble.other{background:#fff;border:1px solid #dfe9e7;border-bottom-left-radius:5px;color:#3d4c50}
+    .room-bubble.me{background:#d9ece9;color:#1f2a2e;border:1px solid #a9d2cc;margin-left:auto;border-bottom-right-radius:5px}
     .room-bubble::after{content:"";display:block;clear:both}
     .room-time{display:inline-block;float:right;font-size:10px;opacity:.72;margin:2px 0 0 24px;text-align:right;white-space:nowrap;transform:translateY(-1px)}
-    .room-reply{display:flex;gap:10px;align-items:center;border-top:1px solid #edf1f7;padding:18px 22px;background:#fff}
-    .room-reply input{border:1px solid #dbe3ee;border-radius:12px;height:46px;padding:0 15px;flex:1;font-size:16px;line-height:1.3}
+    .room-reply{display:flex;gap:10px;align-items:center;border-top:1px solid #dfe9e7;padding:18px 22px;background:#fff}
+    .room-reply input{border:1px solid #dfe9e7;border-radius:12px;height:46px;padding:0 15px;flex:1;font-size:16px;line-height:1.3}
     .room-reply input::placeholder{font-size:16px}
-    .room-send{width:46px;height:46px;flex:0 0 46px;border-radius:12px;border:0;background:#132bd2;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
-    .room-reply .attach{font-size:20px;color:#64748b;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border:1px solid #dbe3ee;border-radius:12px;background:#fff}
+    .room-send{width:46px;height:46px;flex:0 0 46px;border-radius:12px;border:0;background:#0f766e;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+    .room-reply .attach{font-size:20px;color:#5d6d70;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border:1px solid #dfe9e7;border-radius:12px;background:#fff}
     .room-main > .pending-attachment-preview{flex:none;margin:12px 22px 0;max-width:480px}
-    .room-reminder{display:flex;align-items:center;gap:10px;padding:12px 22px;background:#fff7ed;border-top:1px solid #ffedd5;border-bottom:1px solid #ffedd5;color:#9a3412;font-size:14px;font-weight:600}
-    .room-reminder-close{margin-left:auto;border:0;background:transparent;color:#9a3412;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
-    .room-reminder-close:hover{background:#ffedd5}
-    @media(max-width:1100px){.student-room-shell{margin:-24px -18px}.student-room-layout{grid-template-columns:1fr}.room-side{border-right:0;border-bottom:1px solid #edf1f7}}
+    .room-reminder{display:flex;align-items:center;gap:10px;padding:12px 22px;background:#fef3ec;border-top:1px solid #fde6da;border-bottom:1px solid #fde6da;color:#9a4a1f;font-size:14px;font-weight:600}
+    .room-reminder-close{margin-left:auto;border:0;background:transparent;color:#9a4a1f;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+    .room-reminder-close:hover{background:#fde6da}
+    @media(max-width:1100px){.student-room-shell{margin:-24px -18px}.student-room-layout{grid-template-columns:1fr}.room-side{border-right:0;border-bottom:1px solid #dfe9e7}}
 </style>
 <div class="student-room-shell">
     <div class="student-room-layout">
@@ -108,8 +108,8 @@
                 @endif
             </div>
             <div class="room-info-card"><small class="text-muted">Status</small><div class="fw-bold">{{ $room->status_room }}</div></div>
-            <a href="{{ route('chat.start', ['room' => $room->id_obrolan]) }}" class="btn btn-primary w-100 mt-3" style="background:#132bd2;border-color:#132bd2;border-radius:10px">Kembali ke Chat</a>
-            <a href="{{ route('chat.history', ['room' => $room->id_obrolan]) }}" class="btn btn-outline-secondary w-100 mt-2" style="border-radius:10px">Lihat Riwayat</a>
+            <a href="{{ route('chat.start', ['room' => $room->id_obrolan]) }}" class="btn btn-primary w-100 mt-3" style="background:#0f766e;border-color:#0f766e;border-radius:10px">Kembali ke Chat</a>
+            <a href="{{ route('chat.history', ['opsi' => $room->opsi_chat ? 'ecurhat' : 'konseling', 'room' => $room->id_obrolan]) }}" class="btn btn-outline-secondary w-100 mt-2" style="border-radius:10px">Lihat Riwayat</a>
         </div>
         <div class="room-main">
             <div class="room-head">
