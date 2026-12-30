@@ -10,6 +10,10 @@ return new class extends Migration
     {
         Schema::table('chat_message', function (Blueprint $table) {
             $table->string('lampiran', 255)->nullable()->after('isi_pesan');
+        });
+
+        // TiDB: kolom acuan after() harus sudah ada, jadi ditambahkan terpisah.
+        Schema::table('chat_message', function (Blueprint $table) {
             $table->string('lampiran_nama', 255)->nullable()->after('lampiran');
         });
     }
