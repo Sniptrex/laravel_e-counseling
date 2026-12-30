@@ -1,0 +1,11 @@
+{
+  "name": "E-Counseling SMPN 31",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/laravel_e-counseling",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Laravel" }
+  }
+}

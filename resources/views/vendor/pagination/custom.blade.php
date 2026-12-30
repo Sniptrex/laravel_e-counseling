@@ -38,5 +38,38 @@
             <span class="custom-page-link disabled"><i class="bi bi-chevron-right"></i></span>
         @endif
     </div>
+
+    {{-- Versi ponsel: selalu satu baris, paling banyak lima nomor/elipsis. --}}
+    @php
+        $hal = $paginator->currentPage();
+        $akhir = $paginator->lastPage();
+        $ringkas = match (true) {
+            $akhir <= 5 => range(1, $akhir),
+            $hal <= 3 => [1, 2, 3, null, $akhir],
+            $hal >= $akhir - 2 => [1, null, $akhir - 2, $akhir - 1, $akhir],
+            default => [1, null, $hal, null, $akhir],
+        };
+    @endphp
+    <div class="custom-pagination custom-pagination-compact">
+        @if ($paginator->onFirstPage())
+            <span class="custom-page-link disabled"><i class="bi bi-chevron-left"></i></span>
+        @else
+            <a class="custom-page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya"><i class="bi bi-chevron-left"></i></a>
+        @endif
+        @foreach ($ringkas as $nomor)
+            @if ($nomor === null)
+                <span class="custom-page-gap">&hellip;</span>
+            @elseif ($nomor === $hal)
+                <span class="custom-page-link active" aria-current="page">{{ $nomor }}</span>
+            @else
+                <a class="custom-page-link" href="{{ $paginator->url($nomor) }}">{{ $nomor }}</a>
+            @endif
+        @endforeach
+        @if ($paginator->hasMorePages())
+            <a class="custom-page-link" href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya"><i class="bi bi-chevron-right"></i></a>
+        @else
+            <span class="custom-page-link disabled"><i class="bi bi-chevron-right"></i></span>
+        @endif
+    </div>
 </nav>
 @endif

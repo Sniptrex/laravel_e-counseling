@@ -12,3 +12,6 @@
 /bootstrap/cache/*.php
 /tmp
 !.gitkeep
+
+# Referensi pribadi (gambar/video untuk prompt), jangan diunggah
+/referensi/

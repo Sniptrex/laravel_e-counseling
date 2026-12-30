@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspaces/laravel_e-counseling:cached
+    environment:
+      XDEBUG_MODE: "off" # ubah ke "debug" bila perlu Xdebug
+    command: sleep infinity
+    # Berbagi jaringan dengan db agar DB_HOST=127.0.0.1 di .env tetap berlaku.
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: e_counseling_smpn31
+      MYSQL_ROOT_PASSWORD: root # khusus pengembangan lokal
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      # Lewat TCP, supaya server sementara saat inisialisasi tidak dianggap siap.
+      test: ["CMD", "mysqladmin", "ping", "-h127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  dbdata:

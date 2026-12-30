@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
     <title>Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -199,7 +199,40 @@
             .brand-block{transform:translateY(-15px)}
             .right-side{padding:34px 24px}
             .form-box{width:100%}
-            .brand-block{transform:translateY(-15px)}
+        }
+        @media(max-width:600px){
+            .login-page{grid-template-rows:auto 1fr;min-height:100dvh}
+            .left-side{min-height:0;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}
+            .brand-block{transform:none}
+            .mock-logo{width:84px;height:84px;margin-bottom:14px}
+            .brand-title{font-size:32px;margin-bottom:6px}
+            .brand-sub{font-size:18px}
+            .right-side{align-items:flex-start;padding:28px 20px 28px}
+            .form-box h1{font-size:32px}
+        }
+        /* Ponsel landscape: tetap dua kolom, ukuran diringkas */
+        @media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+            .login-page{grid-template-columns:40% 60%;min-height:100dvh}
+            .left-side{min-height:0;padding:16px 16px 16px calc(16px + env(safe-area-inset-left,0px))}
+            .brand-block{transform:none}
+            .mock-logo{width:80px;height:80px;margin-bottom:12px}
+            .brand-title{font-size:28px;margin-bottom:6px}
+            .brand-sub{font-size:16px}
+            .right-side{padding:14px calc(28px + env(safe-area-inset-right,0px)) 14px 28px}
+            .form-box{width:100%;max-width:430px}
+            .form-box h1{font-size:26px;margin-bottom:10px}
+            .login-subtitle{display:none}
+            .form-label{font-size:17px;margin-bottom:4px}
+            .form-control,.btn-login{height:44px}
+            .support-text{margin-top:10px;font-size:16px}
+        }
+        /* iPhone landscape: gulir isi, bukan dokumennya (lihat public/css/responsive.css) */
+        @supports(-webkit-touch-callout:none){
+            @media(orientation:landscape) and (max-width:1024px){
+                html,body{height:100%;overflow:hidden}
+                body{position:fixed;inset:0;min-height:0}
+                .login-page{height:100%;min-height:0!important;overflow-y:auto;overscroll-behavior:contain}
+            }
         }
     </style>
 </head>

@@ -17,8 +17,6 @@
     .calendar-date.empty{background:transparent;color:transparent;border-color:transparent;pointer-events:none}
     .calendar-date.sun{color:#ef4444;background:#fff5f5;border-color:#fee2e2}
     .calendar-date.sun.selected{background:#fff5f5;border-color:#fee2e2;color:#ef4444}
-    .month-slide{display:none}
-    .month-slide.active{display:block}
     .calendar-note{display:none}
     .slot-panel{height:100%;max-height:500px;overflow:hidden}
     .calendar-panel{height:auto;max-height:500px;overflow:hidden}
@@ -47,59 +45,12 @@
             <div class="calendar-card">
                 <div class="calendar-head">
                     <button type="button" class="calendar-arrow" id="monthPrev" aria-label="Bulan sebelumnya"><i class="bi bi-chevron-left"></i></button>
-                    <span id="calendarMonthLabel">Januari 2026</span>
+                    <span id="calendarMonthLabel">{{ now()->translatedFormat('F Y') }}</span>
                     <button type="button" class="calendar-arrow" id="monthNext" aria-label="Bulan berikutnya"><i class="bi bi-chevron-right"></i></button>
                 </div>
                 <div id="calendarSlides">
-
-                    <div class="month-slide active" data-month-index="0">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date sun">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date sun">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date sun">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date sun">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date">31</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="1">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date sun">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date sun">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date sun">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date sun">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="2">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date sun">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date sun">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date sun">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date sun">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date sun">29</span><span class="calendar-date">30</span><span class="calendar-date">31</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="3">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date sun">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date sun">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date sun">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date sun">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="4">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date sun">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date sun">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date sun">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date sun">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date sun">31</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="5">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date sun">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date sun">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date sun">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date sun">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="6">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date sun">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date sun">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date sun">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date sun">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date">31</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="7">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date sun">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date sun">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date sun">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date sun">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date sun">30</span><span class="calendar-date">31</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="8">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date sun">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date sun">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date sun">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date sun">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="9">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date sun">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date sun">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date sun">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date sun">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date">31</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="10">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date sun">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date">6</span><span class="calendar-date">7</span><span class="calendar-date sun">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date">13</span><span class="calendar-date">14</span><span class="calendar-date sun">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date">20</span><span class="calendar-date">21</span><span class="calendar-date sun">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date">27</span><span class="calendar-date">28</span><span class="calendar-date sun">29</span><span class="calendar-date">30</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
-                    <div class="month-slide" data-month-index="11">
-                        <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
-                        <div class="calendar-dates"><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span><span class="calendar-date">1</span><span class="calendar-date">2</span><span class="calendar-date">3</span><span class="calendar-date">4</span><span class="calendar-date">5</span><span class="calendar-date sun">6</span><span class="calendar-date">7</span><span class="calendar-date">8</span><span class="calendar-date">9</span><span class="calendar-date">10</span><span class="calendar-date">11</span><span class="calendar-date">12</span><span class="calendar-date sun">13</span><span class="calendar-date">14</span><span class="calendar-date">15</span><span class="calendar-date">16</span><span class="calendar-date">17</span><span class="calendar-date">18</span><span class="calendar-date">19</span><span class="calendar-date sun">20</span><span class="calendar-date">21</span><span class="calendar-date">22</span><span class="calendar-date">23</span><span class="calendar-date">24</span><span class="calendar-date">25</span><span class="calendar-date">26</span><span class="calendar-date sun">27</span><span class="calendar-date">28</span><span class="calendar-date">29</span><span class="calendar-date">30</span><span class="calendar-date">31</span><span class="calendar-date empty">.</span><span class="calendar-date empty">.</span></div>
-                    </div>
+                    <div class="calendar-days"><span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
+                    <div class="calendar-dates" id="calendarDates"></div>
                 </div>
             </div>
         </div>
@@ -185,8 +136,10 @@
 <script>
 (function(){
     const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-    let activeMonth = 0;
-    const slides = Array.from(document.querySelectorAll('.month-slide'));
+    // Bulan awal mengikuti tanggal server (WIB); bulan dihitung mulai dari 0.
+    let activeYear = {{ now()->year }};
+    let activeMonth = {{ now()->month - 1 }};
+    const dates = document.getElementById('calendarDates');
     const label = document.getElementById('calendarMonthLabel');
     const field = document.getElementById('bookingDateField');
 
@@ -199,8 +152,23 @@
     const timeSelect = document.getElementById('bookingTimeSelect');
 
     function renderMonth(){
-        slides.forEach((slide, index) => slide.classList.toggle('active', index === activeMonth));
-        if(label) label.textContent = `${monthNames[activeMonth]} 2026`;
+        if(label) label.textContent = `${monthNames[activeMonth]} ${activeYear}`;
+        if(!dates) return;
+        const kosong = new Date(activeYear, activeMonth, 1).getDay();
+        const jumlahHari = new Date(activeYear, activeMonth + 1, 0).getDate();
+        dates.replaceChildren(...Array.from({length: kosong + jumlahHari}, (_, index) => {
+            const cell = document.createElement('span');
+            cell.className = 'calendar-date' + (index < kosong ? ' empty' : (index % 7 === 0 ? ' sun' : ''));
+            cell.textContent = index < kosong ? '.' : index - kosong + 1;
+            return cell;
+        }));
+    }
+
+    function geserBulan(jumlah){
+        const dt = new Date(activeYear, activeMonth + jumlah, 1);
+        activeYear = dt.getFullYear();
+        activeMonth = dt.getMonth();
+        renderMonth();
     }
 
     function isWeekend(dateValue){
@@ -232,6 +200,7 @@
         if(!field?.value) return;
         const dt = new Date(`${field.value}T00:00:00`);
         if(!Number.isNaN(dt.getTime())){
+            activeYear = dt.getFullYear();
             activeMonth = dt.getMonth();
             renderMonth();
         }
@@ -300,13 +269,11 @@
     }
 
     document.getElementById('monthPrev')?.addEventListener('click', function(){
-        activeMonth = (activeMonth - 1 + 12) % 12;
-        renderMonth();
+        geserBulan(-1);
     });
 
     document.getElementById('monthNext')?.addEventListener('click', function(){
-        activeMonth = (activeMonth + 1) % 12;
-        renderMonth();
+        geserBulan(1);
     });
 
     field?.addEventListener('change', function(){

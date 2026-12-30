@@ -31,7 +31,7 @@
                 <tr>
                     <td>{{ $room->id_obrolan }}</td>
                     <td>{{ !empty($room->is_anonim) ? 'Anonim' : $room->nama_siswa }}</td>
-                    <td>{{ $room->kelas }}</td>
+                    <td>{{ !empty($room->is_anonim) ? '-' : $room->kelas }}</td>
                     <td>{{ $room->nama_guru }}</td>
                     <td>{{ $room->opsi_chat ? 'E-Curhat' : 'Konseling Chat' }}</td>
                     <td><span class="badge text-bg-secondary">{{ $room->status_room }}</span></td>
