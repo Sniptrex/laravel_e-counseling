@@ -58,7 +58,6 @@ html body.role-admin .data-user-table{min-width:0}
     html body .slot-panel,html body .calendar-panel{max-height:none;height:auto}
     html body .kategori-search-card{min-width:min(100%,320px)}
     html body .guru-status-card .mock-panel-title{white-space:normal}
-    html body .edu-info-text{max-width:none}
 }
 
 /* Chat: dua kolom di tablet lebar, satu panel di bawahnya */

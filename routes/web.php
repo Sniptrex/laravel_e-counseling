@@ -286,6 +286,7 @@ Route::middleware('session.auth')->group(function () {
                 'siswa' => DB::table('siswa')->count(),
                 'kuesioner' => DB::table('hasil_kuesioner')->count(),
                 'jadwal_disetujui' => DB::table('booking_jadwal')->where('id_guru', auth_id())->where('id_status_booking', 'ST003')->count(),
+                'menunggu' => DB::table('booking_jadwal')->where('id_guru', auth_id())->where('id_status_booking', 'ST002')->count(),
                 'chat_aktif' => DB::table('obrolan')->where('id_guru', auth_id())->where('status_room', 'Aktif')->count(),
                 'laporan' => DB::table('laporan_konseling')->where('id_guru', auth_id())->count(),
             ];
@@ -299,6 +300,16 @@ Route::middleware('session.auth')->group(function () {
                 ->whereIn('booking_jadwal.id_status_booking', ['ST002', 'ST003'])
                 ->orderBy('booking_jadwal.tgl_rencana_pertemuan')
                 ->orderBy('siswa.nama_siswa')
+                ->get();
+
+            $bookingTerbaru = DB::table('booking_jadwal')
+                ->join('siswa', 'siswa.id_siswa', '=', 'booking_jadwal.id_siswa')
+                ->join('status_progress', 'status_progress.id_status', '=', 'booking_jadwal.id_status_booking')
+                ->select('booking_jadwal.id_booking', 'booking_jadwal.tgl_rencana_pertemuan', 'booking_jadwal.jenis_konseling', 'siswa.nama_siswa', 'siswa.kelas', 'status_progress.nama_status', 'status_progress.warna')
+                ->where('booking_jadwal.id_guru', auth_id())
+                ->orderByDesc('booking_jadwal.created_at')
+                ->orderByDesc('booking_jadwal.tgl_rencana_pertemuan')
+                ->limit(6)
                 ->get();
 
             $kategoriStats = DB::table('laporan_konseling')
@@ -341,7 +352,7 @@ Route::middleware('session.auth')->group(function () {
                 ];
             })->all();
 
-            return view('dashboard', compact('role', 'stats', 'booking', 'kategoriStats', 'kategoriMax', 'chatStatus', 'siswaDistribution', 'totalSiswaTerklasifikasi'));
+            return view('dashboard', compact('role', 'stats', 'booking', 'bookingTerbaru', 'kategoriStats', 'kategoriMax', 'chatStatus', 'siswaDistribution', 'totalSiswaTerklasifikasi'));
         }
 
         $stats = [

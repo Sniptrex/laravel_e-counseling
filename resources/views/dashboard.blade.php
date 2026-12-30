@@ -106,83 +106,189 @@
     </div>
 
 @elseif($role === 'guru_bk')
+    @php
+        $ringkasan = [
+            ['Total Siswa', $stats['siswa'], 'bi-people', '#dbeafe', '#2563eb'],
+            ['Menunggu Konfirmasi', $stats['menunggu'], 'bi-hourglass-split', '#fff1c7', '#b77900'],
+            ['Jadwal Disetujui', $stats['jadwal_disetujui'], 'bi-calendar-check', '#dcfce7', '#15803d'],
+            ['Laporan Konseling', $stats['laporan'], 'bi-journal-text', '#efe6ff', '#7b25d9'],
+        ];
+        $warnaKelas = ['VII' => '#18b900', 'VIII' => '#ef233c', 'IX' => '#4169e1'];
+        $batasVII = $siswaDistribution['VII']['persen'];
+        $batasVIII = $batasVII + $siswaDistribution['VIII']['persen'];
+        $diagramDistribusi = $totalSiswaTerklasifikasi > 0
+            ? "conic-gradient(#18b900 0% {$batasVII}%, #ef233c {$batasVII}% {$batasVIII}%, #4169e1 {$batasVIII}% 100%)"
+            : 'conic-gradient(#e5e7eb 0% 100%)';
+    @endphp
+    <style>
+        .guru-dash .cardx,.guru-dash .stat{border-radius:14px}
+        .guru-dash .stat{height:100%}
+        .guru-dash .stat .mock-menu-icon{width:58px;height:58px;font-size:26px;margin:0;flex:none}
+        .guru-dash .stat small{display:block;line-height:1.2}
+        .guru-card{display:flex;flex-direction:column}
+        .guru-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+        .guru-card-head .mock-panel-title{margin:0;line-height:1.2}
+        .guru-card-head .btn{flex:none}
+        .guru-dash .guru-terdaftar-content{flex:1}
+        .guru-dash .guru-pie{display:flex;align-items:center;justify-content:center}
+        .guru-pie-total{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+        .guru-pie-total b{font-size:26px}
+        .guru-pie-total span{font-size:14px;color:#6b7280}
+        .guru-kelas{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+        .guru-kelas-label{display:flex;justify-content:space-between;flex-wrap:wrap;column-gap:10px;font-size:16px;margin-bottom:5px}
+        .guru-track{height:10px;border-radius:999px;background:#eef1f6;overflow:hidden}
+        .guru-track span{display:block;height:100%;border-radius:999px}
+        .guru-statistik-kasus .guru-track{height:14px}
+        .guru-kosong{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#6b7280;padding:18px 0}
+        .guru-kosong i{font-size:42px;color:#a8b1c0;line-height:1;margin-bottom:10px}
+        .guru-chat-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .guru-chat-tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#f5f7fb;color:var(--text);text-decoration:none;line-height:1.15}
+        .guru-chat-tile:hover{background:#eaeff8;color:var(--text)}
+        .guru-chat-tile i{font-size:26px}
+        .guru-chat-tile b{display:block;font-size:24px}
+        .guru-chat-tile span{font-size:15px;color:#6b7280}
+        .guru-booking-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #eef1f6;color:var(--text);text-decoration:none}
+        .guru-booking-item:first-of-type{border-top:0}
+        .guru-booking-item:hover .guru-booking-nama{text-decoration:underline}
+        .guru-booking-nama{font-weight:700;line-height:1.25}
+        .guru-booking-item small{color:#6b7280;font-size:15px}
+        .guru-booking-item .badge{flex:none;max-width:110px;white-space:normal}
+        .guru-dash .guru-status-card,.guru-dash .guru-statistik-kasus{min-height:0}
+        @media(max-width:600px){.guru-kelas{flex:1 1 100%}.guru-dash .guru-pie{margin:0 auto}.guru-chat-tile{padding:12px 10px;gap:9px}}
+    </style>
+
+    <div class="guru-dash">
     <div class="mb-4">
         <div style="font-size:34px;font-weight:bold;line-height:1.15">Selamat Datang, Guru BK</div>
         <div style="font-size:21px;color:#6b7280;margin-top:6px">{{ now()->translatedFormat('l, d F Y') }}</div>
     </div>
 
     <div class="row g-4 mb-4">
-        <div class="col-xl-6 col-lg-12">
-            <div class="cardx guru-terdaftar-card">
+        @foreach($ringkasan as [$label, $jumlah, $ikon, $latar, $warna])
+            <div class="col-xl-3 col-md-6">
+                <div class="stat d-flex align-items-center gap-3">
+                    <div class="mock-menu-icon" style="background:{{ $latar }};color:{{ $warna }}"><i class="bi {{ $ikon }}"></i></div>
+                    <div>
+                        <small>{{ $label }}</small>
+                        <h2>{{ $jumlah }}</h2>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-6">
+            <div class="cardx guru-terdaftar-card guru-card h-100">
                 <div class="mock-panel-title">Distribusi Siswa Terdaftar</div>
                 <div class="guru-terdaftar-content">
-                    @php
-                        $persenVII = $siswaDistribution['VII']['persen'];
-                        $persenVIII = $siswaDistribution['VIII']['persen'];
-                        $batasVII = $persenVII;
-                        $batasVIII = $persenVII + $persenVIII;
-                        $diagramDistribusi = $totalSiswaTerklasifikasi > 0
-                            ? "conic-gradient(#18b900 0% {$batasVII}%, #ef233c {$batasVII}% {$batasVIII}%, #4169e1 {$batasVIII}% 100%)"
-                            : 'conic-gradient(#e5e7eb 0% 100%)';
-                    @endphp
-                    <div class="guru-pie" style="background:{{ $diagramDistribusi }}" title="Total {{ $totalSiswaTerklasifikasi }} siswa"></div>
-                    <div class="guru-legend">
-                        <div><span class="legend-dot" style="background:#18b900"></span>Kelas VII: {{ number_format($siswaDistribution['VII']['persen'], 1, ',', '.') }}% ({{ $siswaDistribution['VII']['jumlah'] }} siswa)</div>
-                        <div><span class="legend-dot" style="background:#ef233c"></span>Kelas VIII: {{ number_format($siswaDistribution['VIII']['persen'], 1, ',', '.') }}% ({{ $siswaDistribution['VIII']['jumlah'] }} siswa)</div>
-                        <div><span class="legend-dot" style="background:#4169e1"></span>Kelas IX: {{ number_format($siswaDistribution['IX']['persen'], 1, ',', '.') }}% ({{ $siswaDistribution['IX']['jumlah'] }} siswa)</div>
+                    <div class="guru-pie" style="background:{{ $diagramDistribusi }}">
+                        <div class="guru-pie-total"><b>{{ $totalSiswaTerklasifikasi }}</b><span>siswa</span></div>
+                    </div>
+                    <div class="guru-kelas">
+                        @foreach($siswaDistribution as $tingkat => $data)
+                            <div>
+                                <div class="guru-kelas-label">
+                                    <span>Kelas {{ $tingkat }}</span>
+                                    <span><b>{{ $data['jumlah'] }} siswa</b> ({{ number_format($data['persen'], 1, ',', '.') }}%)</span>
+                                </div>
+                                <div class="guru-track"><span style="width:{{ $data['persen'] }}%;background:{{ $warnaKelas[$tingkat] }}"></span></div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-6 col-lg-12">
-            <div class="cardx guru-jadwal-card">
-                <div class="mock-panel-title mb-3 jadwal-title-nowrap">Jadwal Pertemuan Hari Ini</div>
-                <div class="table-responsive">
-                    <table class="table table-sm mb-0">
-                        <thead><tr><th>Siswa</th><th>Jam</th><th>Status</th></tr></thead>
-                        <tbody>
-                        @forelse($booking as $b)
-                            <tr>
-                                <td>{{ $b->nama_siswa }}</td>
-                                <td>{{ \Carbon\Carbon::parse($b->tgl_rencana_pertemuan)->format('H:i') }}</td>
-                                <td>{{ $b->status_booking }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="3" class="text-center text-muted py-3">Tidak ada jadwal pertemuan hari ini.</td></tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+        <div class="col-xl-6">
+            <div class="cardx guru-jadwal-card guru-card h-100">
+                <div class="guru-card-head">
+                    <div class="mock-panel-title">Jadwal Pertemuan Hari Ini</div>
+                    <a href="{{ route('jadwal.validasi') }}" class="btn btn-sm btn-darkx px-3">Lihat Jadwal</a>
                 </div>
-                <a href="{{ route('jadwal.validasi') }}" class="btn btn-sm btn-darkx mt-3 px-4">Lihat Jadwal</a>
+                @if($booking->isEmpty())
+                    <div class="guru-kosong">
+                        <i class="bi bi-calendar2-x"></i>
+                        <div>Tidak ada jadwal pertemuan hari ini.</div>
+                    </div>
+                @else
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead><tr><th>Siswa</th><th>Jam</th><th>Status</th></tr></thead>
+                            <tbody>
+                            @foreach($booking as $b)
+                                <tr>
+                                    <td>{{ $b->nama_siswa }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($b->tgl_rencana_pertemuan)->format('H:i') }}</td>
+                                    <td><span class="badge text-bg-{{ $b->warna_status_booking }}">{{ $b->status_booking }}</span></td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
 
     <div class="row g-4">
-        <div class="col-xl-7 col-lg-12">
-            <div class="cardx guru-statistik-kasus">
-                <div class="mock-panel-title">Statistik Kategori Kasus</div>
+        <div class="col-xl-6 d-flex flex-column gap-4">
+            <div class="cardx guru-statistik-kasus guru-card flex-grow-1">
+                <div class="guru-card-head">
+                    <div class="mock-panel-title">Statistik Kategori Kasus</div>
+                    <a href="{{ route('guru.kategori') }}" class="btn btn-sm btn-darkx px-3">Detail Kategori</a>
+                </div>
                 @forelse($kategoriStats as $k)
                     <div class="chart-row">
                         <div class="chart-label">{{ $k->nama_kategori ?: 'Belum Dikategori' }} ({{ $k->total }})</div>
-                        <span class="chart-bar" style="width:{{ max(12, round(($k->total / $kategoriMax) * 100)) }}%"></span>
+                        <div class="guru-track"><span style="width:{{ round(($k->total / $kategoriMax) * 100) }}%;background:#4169e1"></span></div>
                     </div>
                 @empty
-                    <div class="text-center text-muted py-4">Belum ada laporan konseling berkategori untuk Guru BK ini.</div>
+                    <div class="guru-kosong">
+                        <i class="bi bi-bar-chart"></i>
+                        <div>Belum ada laporan konseling berkategori untuk Guru BK ini.</div>
+                    </div>
                 @endforelse
-                <a href="{{ route('guru.kategori') }}" class="btn btn-sm btn-darkx px-5 mt-2">Detail Kategori</a>
+            </div>
+
+            <div class="cardx guru-status-card">
+                <div class="guru-card-head">
+                    <div class="mock-panel-title">Obrolan Aktif</div>
+                    <a href="{{ route('guru.respon') }}" class="btn btn-sm btn-darkx px-3">Respon Obrolan</a>
+                </div>
+                <div class="guru-chat-tiles">
+                    <a href="{{ route('guru.respon.konseling') }}" class="guru-chat-tile">
+                        <i class="bi bi-chat-dots" style="color:#2563eb"></i>
+                        <div><b>{{ $chatStatus['konseling'] }}</b><span>Chat Konseling</span></div>
+                    </a>
+                    <a href="{{ route('guru.respon.ecurhat') }}" class="guru-chat-tile">
+                        <i class="bi bi-chat-heart" style="color:#d6336c"></i>
+                        <div><b>{{ $chatStatus['ecurhat'] }}</b><span>E-Curhat</span></div>
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="col-xl-5 col-lg-12">
-            <div class="cardx guru-status-card">
-                <div class="mock-panel-title">Status Konseling dan E-Curhat</div>
-                <p>1. Chat Konseling Aktif : <b>{{ $chatStatus['konseling'] }}</b></p>
-                <p>2. Chat E-Curhat Aktif : <b>{{ $chatStatus['ecurhat'] }}</b></p>
-                <a href="{{ route('guru.respon') }}" class="btn btn-sm btn-darkx px-4">Respon Obrolan</a>
+        <div class="col-xl-6">
+            <div class="cardx guru-card h-100">
+                <div class="mock-panel-title mb-2">Booking Terbaru</div>
+                @forelse($bookingTerbaru as $b)
+                    <a href="{{ route('jadwal.detail', $b->id_booking) }}" class="guru-booking-item">
+                        <div>
+                            <div class="guru-booking-nama">{{ $b->nama_siswa }}</div>
+                            <small>{{ $b->kelas }} · {{ $b->jenis_konseling }} · {{ \Carbon\Carbon::parse($b->tgl_rencana_pertemuan)->translatedFormat('d M Y, H:i') }}</small>
+                        </div>
+                        <span class="badge text-bg-{{ $b->warna }}">{{ $b->nama_status }}</span>
+                    </a>
+                @empty
+                    <div class="guru-kosong">
+                        <i class="bi bi-inbox"></i>
+                        <div>Belum ada pengajuan booking dari siswa.</div>
+                    </div>
+                @endforelse
             </div>
         </div>
+    </div>
     </div>
 
 @else
@@ -229,21 +335,17 @@
     .student-quick{border:1px solid #e7ebf3;border-radius:14px;padding:14px 10px;text-align:center;text-decoration:none;color:#111827;background:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:center}
     .student-quick:hover{background:#f8fbff;color:#111827}
     .student-quick i{font-size:28px;color:#3454e4;display:block;margin-bottom:10px}
-    .article-pill{background:#3156d3;color:#fff;border-radius:999px;padding:9px 15px;font-size:15px;display:block;margin-bottom:12px;text-decoration:none}
-    .article-pill:hover{color:#fff;filter:brightness(.96)}
-    .edu-info-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:14px}
-    .edu-info-text{font-size:15px;line-height:1.7;color:#667085;max-width:250px;padding-top:0;margin-top:0}
-    .edu-visual-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-    .edu-carousel-frame{width:158px;height:118px;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#f8fafc;display:flex;align-items:center;justify-content:center}
-    .edu-carousel-frame img{width:100%;height:100%;object-fit:cover;display:block}
-    .edu-carousel-nav{display:flex;gap:18px;color:#667085;font-size:26px;justify-content:space-between;width:158px}
-    .edu-carousel-nav button{background:none;border:none;padding:0;line-height:1;color:#667085;display:flex;align-items:center;justify-content:center}
-    .edu-carousel-nav button:hover{color:#3156d3}
-    @media (max-width: 991px){
-        .edu-info-row{align-items:flex-start;flex-direction:column}
-        .edu-visual-wrap{align-items:flex-start}
-        .edu-info-text{padding-top:0;max-width:none}
-    }
+    .edu-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+    .edu-list{display:grid;grid-auto-rows:1fr;gap:10px}
+    .article-pill{background:#eef2ff;color:#2342cc;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.25;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;transition:background .15s,color .15s}
+    .article-pill.active,.article-pill:hover{background:#3156d3;color:#fff}
+    .article-pill i{flex:none;font-size:15px}
+    .edu-carousel-frame{position:relative;min-height:190px;border-radius:12px;overflow:hidden;background:#f8fafc}
+    .edu-carousel-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .edu-carousel-frame button{position:absolute;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2342cc;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 6px rgba(15,23,42,.2)}
+    .edu-carousel-frame button:hover{background:#3156d3;color:#fff}
+    #eduPrev{left:10px}#eduNext{right:10px}
+    @media (max-width: 600px){.edu-grid{grid-template-columns:minmax(0,1fr)}.edu-carousel-frame{order:-1;aspect-ratio:16/10}}
 </style>
 <div class="mb-4">
     <div style="font-size:34px;font-weight:700;line-height:1.15">Selamat Datang, Siswa</div>
@@ -323,22 +425,19 @@
         </div>
         <div class="student-panel">
             <div class="student-panel-title">Edukasi Digital</div>
-            <div class="student-panel-sub">Beberapa artikel tentang edukasi untuk siswa.</div>
-            @foreach($articles as $idx => $article)
-                <a href="{{ $article[1] }}" target="_blank" rel="noopener noreferrer" class="article-pill" data-edu-target="{{ $idx }}">{{ $article[0] }}</a>
-            @endforeach
-            <div class="edu-info-row">
-                <div class="edu-info-text">Baca informasi singkat mengenai dukungan kesehatan mental, kebiasaan baik, dan motivasi belajar siswa.</div>
-                <div class="edu-visual-wrap">
-                    <div class="edu-carousel-frame">
-                        <a id="eduCarouselLink" href="{{ $articles[0][1] }}" target="_blank" rel="noopener noreferrer">
-                            <img id="eduCarouselImage" src="{{ $articles[0][2] }}" alt="Edukasi Digital">
-                        </a>
-                    </div>
-                    <div class="edu-carousel-nav">
-                        <button type="button" id="eduPrev"><i class="bi bi-chevron-left"></i></button>
-                        <button type="button" id="eduNext"><i class="bi bi-chevron-right"></i></button>
-                    </div>
+            <div class="student-panel-sub">Baca artikel singkat seputar kesehatan mental dan kebiasaan baik siswa.</div>
+            <div class="edu-grid">
+                <div class="edu-list">
+                    @foreach($articles as $idx => $article)
+                        <a href="{{ $article[1] }}" target="_blank" rel="noopener noreferrer" class="article-pill {{ $idx === 0 ? 'active' : '' }}" data-edu-target="{{ $idx }}"><span>{{ $article[0] }}</span><i class="bi bi-box-arrow-up-right"></i></a>
+                    @endforeach
+                </div>
+                <div class="edu-carousel-frame">
+                    <a id="eduCarouselLink" href="{{ $articles[0][1] }}" target="_blank" rel="noopener noreferrer">
+                        <img id="eduCarouselImage" src="{{ $articles[0][2] }}" alt="{{ $articles[0][0] }}">
+                    </a>
+                    <button type="button" id="eduPrev" aria-label="Artikel sebelumnya"><i class="bi bi-chevron-left"></i></button>
+                    <button type="button" id="eduNext" aria-label="Artikel berikutnya"><i class="bi bi-chevron-right"></i></button>
                 </div>
             </div>
         </div>
@@ -357,7 +456,7 @@
         img.src = item[2];
         img.alt = item[0];
         link.href = item[1];
-        pills.forEach((pill, i) => pill.style.opacity = i === index ? '1' : '0.88');
+        pills.forEach((pill, i) => pill.classList.toggle('active', i === index));
     }
     document.getElementById('eduPrev')?.addEventListener('click', function(){
         eduIndex = (eduIndex - 1 + eduItems.length) % eduItems.length;

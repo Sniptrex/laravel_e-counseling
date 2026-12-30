@@ -1203,6 +1203,10 @@
     } elseif (request()->routeIs('chat.start') || request()->routeIs('chat.room')) {
         $siswaPageTitle = 'Konseling Chat / E-Curhat';
     }
+
+    if (request()->routeIs('profile.edit')) {
+        $adminPageTitle = $guruPageTitle = $siswaPageTitle = 'Data Diri';
+    }
 @endphp
 
 @php
