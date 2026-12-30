@@ -179,6 +179,10 @@
             text-decoration:underline;
         }
 
+        .demo-note{margin-top:20px;padding:14px 16px;border:1px solid #cfdcf3;border-radius:8px;background:#f1f6ff;font-size:17px;line-height:1.35}
+        .demo-note-title{font-weight:bold;color:#0b2f72;margin-bottom:8px}
+        .demo-note-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+        .demo-note-list span{display:block;font-size:15px;color:#4b5563}
         .forgot:hover{text-decoration:underline}
         .btn-login{
             width:100%;
@@ -282,6 +286,16 @@
                     <a href="{{ route('password.help') }}" class="administrator-link">Administrator</a>
                 </div>
             </form>
+
+            <div class="demo-note">
+                <div class="demo-note-title"><i class="bi bi-info-circle me-1"></i>Akun Demo</div>
+                <div class="demo-note-list">
+                    <div><span>Admin</span><b>ADM001</b></div>
+                    <div><span>Guru BK</span><b>GR001</b></div>
+                    <div><span>Siswa</span><b>SW001</b></div>
+                </div>
+                <div>Password semua akun: <b>password</b></div>
+            </div>
         </div>
     </section>
 </div>
